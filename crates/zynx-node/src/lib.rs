@@ -1,0 +1,49 @@
+#![deny(clippy::all)]
+
+use napi::bindgen_prelude::*;
+use napi_derive::napi;
+use std::sync::OnceLock;
+use zynx_core::{seal, unseal, MasterSecret, ZynxError};
+
+static MASTER: OnceLock<MasterSecret> = OnceLock::new();
+
+fn map_err(e: ZynxError) -> Error {
+    Error::new(Status::GenericFailure, e.to_string())
+}
+
+fn master() -> Result<&'static MasterSecret> {
+    MASTER
+        .get()
+        .ok_or_else(|| Error::from_reason("errors:zynx_not_initialized"))
+}
+
+#[napi]
+pub fn zynx_init(master_secret: Buffer) -> Result<()> {
+    let m = MasterSecret::from_bytes(master_secret.as_ref()).map_err(map_err)?;
+    MASTER
+        .set(m)
+        .map_err(|_| Error::from_reason("errors:zynx_already_initialized"))
+}
+
+#[napi]
+pub fn zynx_init_from_env() -> Result<()> {
+    let secret = std::env::var("ZYNX_MASTER_SECRET")
+        .map_err(|_| Error::from_reason("errors:zynx_master_secret_missing"))?;
+    zynx_init(Buffer::from(secret.into_bytes()))
+}
+
+#[napi]
+pub fn zynx_seal(plaintext: Buffer, aad: String) -> Result<String> {
+    seal(master()?, plaintext.as_ref(), &aad).map_err(map_err)
+}
+
+#[napi]
+pub fn zynx_unseal(envelope: String, aad: String) -> Result<Buffer> {
+    let bytes = unseal(master()?, &envelope, &aad).map_err(map_err)?;
+    Ok(Buffer::from(bytes))
+}
+
+#[napi]
+pub fn zynx_is_initialized() -> bool {
+    MASTER.get().is_some()
+}

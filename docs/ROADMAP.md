@@ -37,11 +37,11 @@ Dernière mise à jour : 2026-12-11
 - [x] Pack agents — `packs/cursor-rules`, `packs/agent-pack`
 - [x] Prebuilds (doc + scripts) — `docs/BUILD_RELEASE.md`, `scripts/build-release.*`
 
-## Phase 4 — v0.5.0 · Noyau + Node
+## Phase 4 — v0.4.0 / v0.5.0 · Noyau + Node
 
-- [ ] `zynx-core` + `ENVELOPE_FORMAT.md` (`pqc1.`)
-- [ ] Vecteurs NIST ; fuzz parseur
-- [ ] `zynx-node` : init / seal / unseal
+- [x] `zynx-core` + `ENVELOPE_FORMAT.md` (`pqc1.` AEAD classique)
+- [x] Vecteur golden `pqc1.` + cible `cargo-fuzz` (`docs/FUZZ.md`) — PQC NIST = avec `pqc2.`
+- [x] `zynx-node` : init / seal / unseal (NAPI) — `docs/NODE.md`
 
 ## Phase 5 — v0.8.0 · Packaging
 

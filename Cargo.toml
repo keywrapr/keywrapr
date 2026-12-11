@@ -1,10 +1,15 @@
 [workspace]
 resolver = "2"
-members = ["crates/zynx-audit", "crates/zynx-mcp"]
-default-members = ["crates/zynx-audit", "crates/zynx-mcp"]
+members = [
+  "crates/zynx-audit",
+  "crates/zynx-mcp",
+  "crates/zynx-core",
+  "crates/zynx-node",
+]
+default-members = ["crates/zynx-audit", "crates/zynx-mcp", "crates/zynx-core"]
 
 [workspace.package]
-version = "0.3.0"
+version = "0.5.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 repository = ""

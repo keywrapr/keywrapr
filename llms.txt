@@ -26,5 +26,8 @@ Documented in docs/AUDIT_RULES.md. Never rename rule id; deprecate with alias on
 ## MCP (zynx-mcp)
 Tools: list_rules, explain_rule(rule_id), audit_repo(path, format?, severity?).
 
-## Future
-@zynx/shield seal/unseal with pqc1. prefix — see ROADMAP Phase 4.
+## Envelope pqc1. (v0.4+)
+- Rust: crate zynx-core — seal(plaintext, aad) / unseal(envelope, aad); prefix `pqc1.`; HKDF + XChaCha20-Poly1305.
+- Node NAPI: zynxInit / zynxSeal / zynxUnseal — docs/NODE.md, ENVELOPE_FORMAT.md.
+- AAD required and must match on unseal (context binding).
+- Master secret >= 32 bytes; env ZYNX_MASTER_SECRET for zynxInitFromEnv.

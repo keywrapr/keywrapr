@@ -1,6 +1,6 @@
 # Zynx
 
-Outil open source de cybersécurité : **audit crypto** (`zynx audit`) et, à terme, enveloppe de données versionnée (`pqc1.`).
+Outil open source de cybersécurité : **audit crypto** (`zynx audit`) et enveloppe de données versionnée **`pqc1.`** (`zynx-core` / bindings Node).
 
 ## Licence
 
@@ -26,6 +26,9 @@ cargo run -p zynx-audit -- audit ./examples/sandbox-express-mongo
 - [docs/PRODUCT.md](docs/PRODUCT.md)
 - [docs/ROADMAP.md](docs/ROADMAP.md)
 - [docs/AUDIT_RULES.md](docs/AUDIT_RULES.md)
+- [docs/ENVELOPE_FORMAT.md](docs/ENVELOPE_FORMAT.md)
+- [docs/NODE.md](docs/NODE.md)
+- [docs/LANGUAGES.md](docs/LANGUAGES.md) — compatibilité par langage
 - [llms.txt](llms.txt) — contrat agents IA
 
 ## MCP (agents)
