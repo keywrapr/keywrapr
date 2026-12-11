@@ -99,10 +99,10 @@ function requireNative() {
         loadErrors.push(e)
       }
       try {
-        const binding = require('@zynx/node-native-android-arm64')
-        const bindingPackageVersion = require('@zynx/node-native-android-arm64/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        const binding = require('@zynx/shield-android-arm64')
+        const bindingPackageVersion = require('@zynx/shield-android-arm64/package.json').version
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -115,10 +115,10 @@ function requireNative() {
         loadErrors.push(e)
       }
       try {
-        const binding = require('@zynx/node-native-android-arm-eabi')
-        const bindingPackageVersion = require('@zynx/node-native-android-arm-eabi/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        const binding = require('@zynx/shield-android-arm-eabi')
+        const bindingPackageVersion = require('@zynx/shield-android-arm-eabi/package.json').version
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -136,10 +136,10 @@ function requireNative() {
           loadErrors.push(e)
         }
         try {
-          const binding = require('@zynx/node-native-win32-x64-gnu')
-          const bindingPackageVersion = require('@zynx/node-native-win32-x64-gnu/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          const binding = require('@zynx/shield-win32-x64-gnu')
+          const bindingPackageVersion = require('@zynx/shield-win32-x64-gnu/package.json').version
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -152,10 +152,10 @@ function requireNative() {
           loadErrors.push(e)
         }
         try {
-          const binding = require('@zynx/node-native-win32-x64-msvc')
-          const bindingPackageVersion = require('@zynx/node-native-win32-x64-msvc/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          const binding = require('@zynx/shield-win32-x64-msvc')
+          const bindingPackageVersion = require('@zynx/shield-win32-x64-msvc/package.json').version
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -169,10 +169,10 @@ function requireNative() {
         loadErrors.push(e)
       }
       try {
-        const binding = require('@zynx/node-native-win32-ia32-msvc')
-        const bindingPackageVersion = require('@zynx/node-native-win32-ia32-msvc/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        const binding = require('@zynx/shield-win32-ia32-msvc')
+        const bindingPackageVersion = require('@zynx/shield-win32-ia32-msvc/package.json').version
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -185,10 +185,10 @@ function requireNative() {
         loadErrors.push(e)
       }
       try {
-        const binding = require('@zynx/node-native-win32-arm64-msvc')
-        const bindingPackageVersion = require('@zynx/node-native-win32-arm64-msvc/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        const binding = require('@zynx/shield-win32-arm64-msvc')
+        const bindingPackageVersion = require('@zynx/shield-win32-arm64-msvc/package.json').version
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -204,10 +204,10 @@ function requireNative() {
       loadErrors.push(e)
     }
     try {
-      const binding = require('@zynx/node-native-darwin-universal')
-      const bindingPackageVersion = require('@zynx/node-native-darwin-universal/package.json').version
-      if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-        throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+      const binding = require('@zynx/shield-darwin-universal')
+      const bindingPackageVersion = require('@zynx/shield-darwin-universal/package.json').version
+      if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+        throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
       }
       return binding
     } catch (e) {
@@ -220,10 +220,10 @@ function requireNative() {
         loadErrors.push(e)
       }
       try {
-        const binding = require('@zynx/node-native-darwin-x64')
-        const bindingPackageVersion = require('@zynx/node-native-darwin-x64/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        const binding = require('@zynx/shield-darwin-x64')
+        const bindingPackageVersion = require('@zynx/shield-darwin-x64/package.json').version
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -236,10 +236,10 @@ function requireNative() {
         loadErrors.push(e)
       }
       try {
-        const binding = require('@zynx/node-native-darwin-arm64')
-        const bindingPackageVersion = require('@zynx/node-native-darwin-arm64/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        const binding = require('@zynx/shield-darwin-arm64')
+        const bindingPackageVersion = require('@zynx/shield-darwin-arm64/package.json').version
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -256,10 +256,10 @@ function requireNative() {
         loadErrors.push(e)
       }
       try {
-        const binding = require('@zynx/node-native-freebsd-x64')
-        const bindingPackageVersion = require('@zynx/node-native-freebsd-x64/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        const binding = require('@zynx/shield-freebsd-x64')
+        const bindingPackageVersion = require('@zynx/shield-freebsd-x64/package.json').version
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -272,10 +272,10 @@ function requireNative() {
         loadErrors.push(e)
       }
       try {
-        const binding = require('@zynx/node-native-freebsd-arm64')
-        const bindingPackageVersion = require('@zynx/node-native-freebsd-arm64/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        const binding = require('@zynx/shield-freebsd-arm64')
+        const bindingPackageVersion = require('@zynx/shield-freebsd-arm64/package.json').version
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -288,10 +288,10 @@ function requireNative() {
         loadErrors.push(e)
       }
       try {
-        const binding = require('@zynx/node-native-freebsd-ppc64')
-        const bindingPackageVersion = require('@zynx/node-native-freebsd-ppc64/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        const binding = require('@zynx/shield-freebsd-ppc64')
+        const bindingPackageVersion = require('@zynx/shield-freebsd-ppc64/package.json').version
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -309,10 +309,10 @@ function requireNative() {
           loadErrors.push(e)
         }
         try {
-          const binding = require('@zynx/node-native-linux-x64-musl')
-          const bindingPackageVersion = require('@zynx/node-native-linux-x64-musl/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          const binding = require('@zynx/shield-linux-x64-musl')
+          const bindingPackageVersion = require('@zynx/shield-linux-x64-musl/package.json').version
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -325,10 +325,10 @@ function requireNative() {
           loadErrors.push(e)
         }
         try {
-          const binding = require('@zynx/node-native-linux-x64-gnu')
-          const bindingPackageVersion = require('@zynx/node-native-linux-x64-gnu/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          const binding = require('@zynx/shield-linux-x64-gnu')
+          const bindingPackageVersion = require('@zynx/shield-linux-x64-gnu/package.json').version
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -343,10 +343,10 @@ function requireNative() {
           loadErrors.push(e)
         }
         try {
-          const binding = require('@zynx/node-native-linux-arm64-musl')
-          const bindingPackageVersion = require('@zynx/node-native-linux-arm64-musl/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          const binding = require('@zynx/shield-linux-arm64-musl')
+          const bindingPackageVersion = require('@zynx/shield-linux-arm64-musl/package.json').version
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -359,10 +359,10 @@ function requireNative() {
           loadErrors.push(e)
         }
         try {
-          const binding = require('@zynx/node-native-linux-arm64-gnu')
-          const bindingPackageVersion = require('@zynx/node-native-linux-arm64-gnu/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          const binding = require('@zynx/shield-linux-arm64-gnu')
+          const bindingPackageVersion = require('@zynx/shield-linux-arm64-gnu/package.json').version
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -377,10 +377,10 @@ function requireNative() {
           loadErrors.push(e)
         }
         try {
-          const binding = require('@zynx/node-native-linux-arm-musleabihf')
-          const bindingPackageVersion = require('@zynx/node-native-linux-arm-musleabihf/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          const binding = require('@zynx/shield-linux-arm-musleabihf')
+          const bindingPackageVersion = require('@zynx/shield-linux-arm-musleabihf/package.json').version
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -393,10 +393,10 @@ function requireNative() {
           loadErrors.push(e)
         }
         try {
-          const binding = require('@zynx/node-native-linux-arm-gnueabihf')
-          const bindingPackageVersion = require('@zynx/node-native-linux-arm-gnueabihf/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          const binding = require('@zynx/shield-linux-arm-gnueabihf')
+          const bindingPackageVersion = require('@zynx/shield-linux-arm-gnueabihf/package.json').version
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -411,10 +411,10 @@ function requireNative() {
           loadErrors.push(e)
         }
         try {
-          const binding = require('@zynx/node-native-linux-loong64-musl')
-          const bindingPackageVersion = require('@zynx/node-native-linux-loong64-musl/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          const binding = require('@zynx/shield-linux-loong64-musl')
+          const bindingPackageVersion = require('@zynx/shield-linux-loong64-musl/package.json').version
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -427,10 +427,10 @@ function requireNative() {
           loadErrors.push(e)
         }
         try {
-          const binding = require('@zynx/node-native-linux-loong64-gnu')
-          const bindingPackageVersion = require('@zynx/node-native-linux-loong64-gnu/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          const binding = require('@zynx/shield-linux-loong64-gnu')
+          const bindingPackageVersion = require('@zynx/shield-linux-loong64-gnu/package.json').version
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -445,10 +445,10 @@ function requireNative() {
           loadErrors.push(e)
         }
         try {
-          const binding = require('@zynx/node-native-linux-riscv64-musl')
-          const bindingPackageVersion = require('@zynx/node-native-linux-riscv64-musl/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          const binding = require('@zynx/shield-linux-riscv64-musl')
+          const bindingPackageVersion = require('@zynx/shield-linux-riscv64-musl/package.json').version
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -461,10 +461,10 @@ function requireNative() {
           loadErrors.push(e)
         }
         try {
-          const binding = require('@zynx/node-native-linux-riscv64-gnu')
-          const bindingPackageVersion = require('@zynx/node-native-linux-riscv64-gnu/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-            throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          const binding = require('@zynx/shield-linux-riscv64-gnu')
+          const bindingPackageVersion = require('@zynx/shield-linux-riscv64-gnu/package.json').version
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+            throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
           return binding
         } catch (e) {
@@ -478,10 +478,10 @@ function requireNative() {
         loadErrors.push(e)
       }
       try {
-        const binding = require('@zynx/node-native-linux-ppc64-gnu')
-        const bindingPackageVersion = require('@zynx/node-native-linux-ppc64-gnu/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        const binding = require('@zynx/shield-linux-ppc64-gnu')
+        const bindingPackageVersion = require('@zynx/shield-linux-ppc64-gnu/package.json').version
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -494,10 +494,10 @@ function requireNative() {
         loadErrors.push(e)
       }
       try {
-        const binding = require('@zynx/node-native-linux-s390x-gnu')
-        const bindingPackageVersion = require('@zynx/node-native-linux-s390x-gnu/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        const binding = require('@zynx/shield-linux-s390x-gnu')
+        const bindingPackageVersion = require('@zynx/shield-linux-s390x-gnu/package.json').version
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -514,10 +514,10 @@ function requireNative() {
         loadErrors.push(e)
       }
       try {
-        const binding = require('@zynx/node-native-openharmony-arm64')
-        const bindingPackageVersion = require('@zynx/node-native-openharmony-arm64/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        const binding = require('@zynx/shield-openharmony-arm64')
+        const bindingPackageVersion = require('@zynx/shield-openharmony-arm64/package.json').version
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -530,10 +530,10 @@ function requireNative() {
         loadErrors.push(e)
       }
       try {
-        const binding = require('@zynx/node-native-openharmony-x64')
-        const bindingPackageVersion = require('@zynx/node-native-openharmony-x64/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        const binding = require('@zynx/shield-openharmony-x64')
+        const bindingPackageVersion = require('@zynx/shield-openharmony-x64/package.json').version
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -546,10 +546,10 @@ function requireNative() {
         loadErrors.push(e)
       }
       try {
-        const binding = require('@zynx/node-native-openharmony-arm')
-        const bindingPackageVersion = require('@zynx/node-native-openharmony-arm/package.json').version
-        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          throw new Error(`Native binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+        const binding = require('@zynx/shield-openharmony-arm')
+        const bindingPackageVersion = require('@zynx/shield-openharmony-arm/package.json').version
+        if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0' && process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
+          throw new Error(`Native binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
         }
         return binding
       } catch (e) {
@@ -685,16 +685,16 @@ if (!nativeBinding || forceWasi) {
     let candidateError = null
     let candidateFailed = false
     try {
-      candidateError = __napiWasiResolveCandidate('@zynx/node-native-wasm32-wasi', true, undefined)
+      candidateError = __napiWasiResolveCandidate('@zynx/shield-wasm32-wasi', true, undefined)
       candidateFailed = candidateError !== null
       if (!candidateFailed) {
         if (process.env.NAPI_RS_ENFORCE_VERSION_CHECK && process.env.NAPI_RS_ENFORCE_VERSION_CHECK !== '0') {
-          const bindingPackageVersion = require('@zynx/node-native-wasm32-wasi/package.json').version
-          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.4.0') {
-            throw new Error(`WASI binding package version mismatch, expected 0.4.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
+          const bindingPackageVersion = require('@zynx/shield-wasm32-wasi/package.json').version
+          if (__napiStripBuildMetadata(bindingPackageVersion) !== '0.8.0') {
+            throw new Error(`WASI binding package version mismatch, expected 0.8.0 but got ${bindingPackageVersion}. You can reinstall dependencies to fix this issue.`)
           }
         }
-        wasiBinding = require('@zynx/node-native-wasm32-wasi')
+        wasiBinding = require('@zynx/shield-wasm32-wasi')
         nativeBinding = wasiBinding
         __napiLoadedBindingTarget = 'wasm32-wasi'
         wasiBindingLoaded = true

@@ -7,7 +7,7 @@ Zynx est pensé pour être consommé **sans coupler** ton stack applicatif au d�
 | Langage / runtime | Audit (`zynx audit`) | Enveloppe `pqc1.` seal/unseal | Notes |
 |-------------------|----------------------|-------------------------------|--------|
 | **Rust** | binaire `zynx` ou lib future | **`zynx-core`** (crate path / crates.io plus tard) | Référence |
-| **Node.js** (≥ 18) | sous-process CLI / MCP | **`zynx-node`** (NAPI) → futur **`@zynx/shield`** npm | Express, Nest, etc. |
+| **Node.js** (≥ 18) | sous-process CLI / MCP | **`@zynx/shield`** (`crates/zynx-node`, NAPI) | Express, Nest, etc. |
 | **Deno / Bun** | CLI | via **FFI `.node`** ou réimplémentation port | non testé v0.5 |
 | **Python** | CLI + parse JSON/SARIF | **sous-process** vers petit wrapper Node/Rust, ou **PyO3** (backlog) | audit déjà OK |
 | **Go, Java, PHP, Ruby, .NET** | **CLI** + JSON/SARIF | **CLI sidecar** (futur `zynx seal`) ou FFI Node | contrat `pqc1.` portable |
@@ -27,7 +27,7 @@ Ces formats permettent d’intégrer Zynx **sans binding natif** :
 | Priorité | Cible | Livrable |
 |----------|--------|----------|
 | Fait v0.4+ | Node | NAPI `zynxInit` / `zynxSeal` / `zynxUnseal` |
-| Phase 5 | npm | `@zynx/shield` (prebuilds multi-OS) |
+| Fait v0.8 | npm | `@zynx/shield` local ; prebuilds registry = backlog |
 | Post v1 | Rust | `zynx` crate publié + optional WASM (`wasm32`) pour edge |
 | Backlog | Python / Go | PyO3 ou cgo si demande communauté |
 | Backlog | PQC hybride | `pqc2.` — même API, nouveau préfixe |
@@ -41,7 +41,7 @@ Ces formats permettent d’intégrer Zynx **sans binding natif** :
 
 | Besoin | Choix recommandé |
 |--------|------------------|
-| API Node/TS existante | `@zynx/shield` (phase 5) ou `zynx-node` local |
+| API Node/TS existante | `@zynx/shield` — voir `examples/blank-client` |
 | Microservice polyglot | JSON audit via CLI ; seal via sidecar Node ou futur `zynx seal` |
 | Agent Cursor / IDE | MCP + `llms.txt` + SARIF en CI |
 | Lib embarquée mobile native | attendre **WASM** ou sidecar ; ne pas réimplémenter AEAD sans spec |

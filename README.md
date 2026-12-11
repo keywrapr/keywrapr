@@ -28,6 +28,8 @@ cargo run -p zynx-audit -- audit ./examples/sandbox-express-mongo
 - [docs/AUDIT_RULES.md](docs/AUDIT_RULES.md)
 - [docs/ENVELOPE_FORMAT.md](docs/ENVELOPE_FORMAT.md)
 - [docs/NODE.md](docs/NODE.md)
+- [docs/NPM.md](docs/NPM.md) — `@zynx/shield`
+- [examples/blank-client](examples/blank-client)
 - [docs/LANGUAGES.md](docs/LANGUAGES.md) — compatibilité par langage
 - [llms.txt](llms.txt) — contrat agents IA
 

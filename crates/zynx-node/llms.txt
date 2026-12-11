@@ -1,0 +1,23 @@
+# Zynx @zynx/shield — agent contract (envelope v0.5+)
+
+SPDX-License-Identifier: MIT OR Apache-2.0
+
+## Role
+Seal sensitive fields at rest with prefix pqc1. — use init/seal/unseal from @zynx/shield only.
+
+## API (Node)
+init(masterSecret: Buffer|string) — once per process; >= 32 bytes
+initFromEnv() — reads ZYNX_MASTER_SECRET
+seal(plaintext, aad: string) -> pqc1... string
+unseal(envelope, aad: string) -> Buffer
+agentContract() -> llms.txt body
+
+AAD must match between seal and unseal (e.g. app:id|field:oauth_refresh).
+
+## Forbidden
+- Custom crypto or home-grown envelope formats
+- Logging plaintext or master secret
+- Reusing AAD across unrelated fields
+
+## Audit CLI
+zynx audit <path> — see repo root llms.txt for report format.

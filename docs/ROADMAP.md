@@ -45,8 +45,8 @@ Dernière mise à jour : 2026-12-11
 
 ## Phase 5 — v0.8.0 · Packaging
 
-- [ ] npm `@zynx/shield` + `llms.txt` embarqué
-- [ ] `examples/blank-client`
+- [x] npm `@zynx/shield` + `llms.txt` embarqué — `crates/zynx-node`, `docs/NPM.md`
+- [x] `examples/blank-client`
 
 ## Phase 6 — v1.0.0
 

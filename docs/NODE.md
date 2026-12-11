@@ -1,6 +1,6 @@
-# Bindings Node (`zynx-node`)
+# Bindings Node (`@zynx/shield`)
 
-Bindings **NAPI-RS** pour l'enveloppe `pqc1.` (voir `ENVELOPE_FORMAT.md`).
+Crate **`crates/zynx-node`** — paquet npm **`@zynx/shield`**. Voir aussi [NPM.md](NPM.md).
 
 ## Développement local
 
@@ -8,9 +8,12 @@ Bindings **NAPI-RS** pour l'enveloppe `pqc1.` (voir `ENVELOPE_FORMAT.md`).
 cd crates/zynx-node
 npm install
 npm run build:debug
+npm test
 ```
 
-Le binaire `.node` est émis à côté du crate ; `index.js` est généré par `@napi-rs/cli`.
+Le binaire **`.node`** est généré localement (non versionné) ; `index.js` est produit par `@napi-rs/cli`.
+
+API recommandée : `import { seal, unseal, init } from "@zynx/shield/shield.mjs"`.
 
 ## API
 

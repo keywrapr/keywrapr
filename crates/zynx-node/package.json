@@ -1,20 +1,36 @@
 {
-  "name": "@zynx/node-native",
-  "version": "0.5.0",
-  "private": true,
-  "main": "index.js",
+  "name": "@zynx/shield",
+  "version": "0.8.0",
+  "description": "Zynx envelope pqc1. for Node.js (NAPI + ergonomic API)",
+  "license": "MIT OR Apache-2.0",
+  "main": "./shield.mjs",
+  "exports": {
+    ".": "./shield.mjs",
+    "./shield.mjs": "./shield.mjs",
+    "./native": "./index.js",
+    "./llms.txt": "./llms.txt"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "shield.mjs",
+    "llms.txt",
+    "README.md"
+  ],
   "scripts": {
+    "sync:llms": "node scripts/copy-llms.mjs",
     "build": "napi build --platform --release",
-    "build:debug": "napi build --platform"
+    "build:debug": "napi build --platform",
+    "test": "node test/shield_smoke.mjs",
+    "pretest": "npm run build:debug"
+  },
+  "engines": {
+    "node": ">=18"
   },
   "devDependencies": {
     "@napi-rs/cli": "^3.0.0"
   },
   "napi": {
-    "name": "zynx-node",
-    "triples": {
-      "defaults": true,
-      "additional": []
-    }
+    "binaryName": "zynx-node"
   }
 }

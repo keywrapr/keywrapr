@@ -12,6 +12,8 @@
 
 node_modules/
 dist/
+# Addon NAPI (build local / publish npm)
+*.node
 
 .idea/
 *.swp
