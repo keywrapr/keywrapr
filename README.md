@@ -28,9 +28,19 @@ cargo run -p zynx-audit -- audit ./examples/sandbox-express-mongo
 - [docs/AUDIT_RULES.md](docs/AUDIT_RULES.md)
 - [llms.txt](llms.txt) — contrat agents IA
 
+## MCP (agents)
+
+```bash
+cargo build --release -p zynx-mcp
+```
+
+Configuration : [docs/MCP.md](docs/MCP.md). Pack règles client : [packs/agent-pack](packs/agent-pack).
+
 ## Développement
 
 ```bash
 cargo test --workspace
 cargo clippy --workspace -- -D warnings
 ```
+
+Binaires release locaux : [docs/BUILD_RELEASE.md](docs/BUILD_RELEASE.md).

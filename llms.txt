@@ -23,5 +23,8 @@ Documented in docs/AUDIT_RULES.md. Never rename rule id; deprecate with alias on
 - Suggesting custom crypto algorithms or ECB/CBC-without-MAC for secrets.
 - Logging contents of .env files; report presence only.
 
-## Future (not in v0.1)
-@zynx/shield seal/unseal with pqc1. prefix — see ROADMAP.
+## MCP (zynx-mcp)
+Tools: list_rules, explain_rule(rule_id), audit_repo(path, format?, severity?).
+
+## Future
+@zynx/shield seal/unseal with pqc1. prefix — see ROADMAP Phase 4.

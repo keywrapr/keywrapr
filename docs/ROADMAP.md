@@ -33,9 +33,9 @@ Dernière mise à jour : 2026-12-11
 
 ## Phase 3 — v0.3.0 · MCP & distribution
 
-- [ ] Serveur MCP (audit)
-- [ ] `@zynx/cursor-rules` ou doc pack agents
-- [ ] Prebuilds binaire audit (linux x86_64, win x64)
+- [x] Serveur MCP (audit) — `crates/zynx-mcp`, `docs/MCP.md`
+- [x] Pack agents — `packs/cursor-rules`, `packs/agent-pack`
+- [x] Prebuilds (doc + scripts) — `docs/BUILD_RELEASE.md`, `scripts/build-release.*`
 
 ## Phase 4 — v0.5.0 · Noyau + Node
 
