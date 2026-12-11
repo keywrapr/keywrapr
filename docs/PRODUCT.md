@@ -6,6 +6,6 @@ Zynx permet d’**auditer** la dette cryptographique d’un dépôt et, à terme
 
 **Ce n’est pas :** hébergeur d’applications, auth utilisateurs finaux, base de données.
 
-**Livraison :** CLI `zynx`, bibliothèque `@zynx/shield` (prévu), `llms.txt` pour agents IA.
+**Livraison (v1.0) :** CLI `zynx`, MCP `zynx-mcp`, bibliothèque **`@zynx/shield`**, `llms.txt` pour agents IA.
 
 **Licence :** MIT OR Apache-2.0 au choix.

@@ -1667,7 +1667,7 @@ checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
 
 [[package]]
 name = "zynx-audit"
-version = "0.8.0"
+version = "1.0.0"
 dependencies = [
  "assert_cmd",
  "chrono",
@@ -1682,7 +1682,7 @@ dependencies = [
 
 [[package]]
 name = "zynx-core"
-version = "0.8.0"
+version = "1.0.0"
 dependencies = [
  "base64 0.22.1",
  "chacha20poly1305",
@@ -1696,7 +1696,7 @@ dependencies = [
 
 [[package]]
 name = "zynx-mcp"
-version = "0.8.0"
+version = "1.0.0"
 dependencies = [
  "anyhow",
  "rmcp",
@@ -1709,7 +1709,7 @@ dependencies = [
 
 [[package]]
 name = "zynx-node"
-version = "0.8.0"
+version = "1.0.0"
 dependencies = [
  "napi",
  "napi-build",

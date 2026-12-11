@@ -2,6 +2,8 @@
 
 Version **1** du blob stocké côté application (champ DB, fichier, etc.).
 
+**Statut Zynx 1.0** : format **figé** — voir `API_STABILITY.md`. Évolution PQC = préfixe `pqc2.` séparé.
+
 ## Préfixe
 
 Toute valeur chiffrée commence par la chaîne ASCII `pqc1.` (5 caractères).

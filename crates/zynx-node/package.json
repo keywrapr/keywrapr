@@ -1,6 +1,6 @@
 {
   "name": "@zynx/shield",
-  "version": "0.8.0",
+  "version": "1.0.0",
   "description": "Zynx envelope pqc1. for Node.js (NAPI + ergonomic API)",
   "license": "MIT OR Apache-2.0",
   "main": "./shield.mjs",

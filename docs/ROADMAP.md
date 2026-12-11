@@ -50,12 +50,12 @@ Dernière mise à jour : 2026-12-11
 
 ## Phase 6 — v1.0.0
 
-1. API publique figée
-2. `pqc1.` stable
-3. NIST + fuzz CI verts
-4. Prebuilds auto
-5. Intégration `blank-client` via paquet seul
-6. CHANGELOG + politique correctifs sécurité
+- [x] API publique figée — `docs/API_STABILITY.md`
+- [x] `pqc1.` stable — `ENVELOPE_FORMAT.md` + vecteur golden
+- [x] Fuzz local documenté + gate `scripts/check-release` — PQC NIST = `pqc2.` backlog
+- [x] Prebuilds via `build-release` (local ; CI cloud sans accord)
+- [x] `blank-client` consomme `@zynx/shield` seul (`file:` ou npm futur)
+- [x] `CHANGELOG.md` + `docs/SECURITY.md` + `docs/V1_RELEASE.md`
 
 ## Backlog
 

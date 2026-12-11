@@ -1,5 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "$0")/.."
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+
+echo "== Rust CLI + MCP (release) =="
 cargo build --release -p zynx-audit -p zynx-mcp
-echo "Built: target/release/zynx and target/release/zynx-mcp"
+
+echo "== @zynx/shield native (release) =="
+(cd crates/zynx-node && npm run build)
+
+echo "Built: target/release/zynx, zynx-mcp; crates/zynx-node/*.node (gitignored)"

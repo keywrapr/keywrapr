@@ -46,4 +46,4 @@ cargo build --release -p zynx-audit -p zynx-mcp --target aarch64-unknown-linux-g
 
 ## Publication GitHub / Codeberg Releases
 
-Créer un tag `v0.3.0` et joindre les binaires — voir `docs/REMOTE.md`.
+Checklist complète : `docs/V1_RELEASE.md`. Tag type `v1.0.0` — voir `docs/REMOTE.md`.

@@ -41,11 +41,22 @@ cargo build --release -p zynx-mcp
 
 Configuration : [docs/MCP.md](docs/MCP.md). Pack règles client : [packs/agent-pack](packs/agent-pack).
 
+## Shield (Node)
+
+```bash
+cd crates/zynx-node && npm install && npm run build:debug && npm test
+```
+
+Exemple : [examples/blank-client](examples/blank-client).
+
 ## Développement
 
 ```bash
 cargo test --workspace
 cargo clippy --workspace -- -D warnings
+powershell -File scripts/check-release.ps1   # gate avant tag v1.x
 ```
 
-Binaires release locaux : [docs/BUILD_RELEASE.md](docs/BUILD_RELEASE.md).
+Release : [docs/V1_RELEASE.md](docs/V1_RELEASE.md) · [CHANGELOG.md](CHANGELOG.md) · [docs/SECURITY.md](docs/SECURITY.md) · stabilité [docs/API_STABILITY.md](docs/API_STABILITY.md).
+
+Binaires : [docs/BUILD_RELEASE.md](docs/BUILD_RELEASE.md).

@@ -1,6 +1,9 @@
 # blank-client
 
-Exemple **sans base** : `@zynx/shield` en dépendance locale (`file:../../crates/zynx-node`).
+Exemple **sans base** pour Zynx **1.0** : une seule dépendance **`@zynx/shield`**.
+
+- Aujourd’hui : `file:../../crates/zynx-node` (monorepo).
+- Après publish npm : `"@zynx/shield": "^1.0.0"` (même API `shield.mjs`).
 
 ## Prérequis
 
