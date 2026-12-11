@@ -1,6 +1,6 @@
 {
   "name": "@zynx/shield",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Zynx envelope pqc1. for Node.js (NAPI + ergonomic API)",
   "license": "MIT OR Apache-2.0",
   "main": "./shield.mjs",
@@ -22,7 +22,12 @@
     "build": "napi build --platform --release",
     "build:debug": "napi build --platform",
     "test": "node test/shield_smoke.mjs",
-    "pretest": "npm run build:debug"
+    "pretest": "npm run build:debug",
+    "prepublishOnly": "napi prepublish -p zynx-node --target npm --skip-gh-release"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "engines": {
     "node": ">=18"

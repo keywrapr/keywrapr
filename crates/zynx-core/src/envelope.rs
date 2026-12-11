@@ -17,6 +17,10 @@ const KEY_LEN: usize = 32;
 pub struct MasterSecret(Vec<u8>);
 
 impl MasterSecret {
+    pub(crate) fn as_bytes(&self) -> &[u8] {
+        &self.0
+    }
+
     pub fn from_bytes(bytes: &[u8]) -> Result<Self, ZynxError> {
         if bytes.is_empty() {
             return Err(ZynxError::MasterSecretMissing);

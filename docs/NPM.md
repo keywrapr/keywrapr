@@ -31,9 +31,9 @@ import { initFromEnv, seal, unseal } from "@zynx/shield/shield.mjs";
 
 Contrat agents : `agentContract()` ou fichier `llms.txt` embarqué dans le paquet.
 
-## Publication registry (plus tard)
+## Publication registry
 
-Prebuilds multi-OS via `@napi-rs/cli` — voir `BUILD_RELEASE.md`. Pas de publish tant que non documenté dans `REMOTE.md`.
+Procédure complète : **[NPM_PUBLISH.md](NPM_PUBLISH.md)** (`napi prepublish` + `npm publish --access public`).
 
 ## Node.js
 

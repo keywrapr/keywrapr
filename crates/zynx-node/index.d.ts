@@ -17,4 +17,10 @@ export declare function zynxIsInitialized(): boolean
 
 export declare function zynxSeal(plaintext: Buffer, aad: string): string
 
+export declare function zynxSealPqc2(plaintext: Buffer, aad: string): string
+
 export declare function zynxUnseal(envelope: string, aad: string): Buffer
+
+export declare function zynxUnsealAuto(envelope: string, aad: string): Buffer
+
+export declare function zynxUnsealPqc2(envelope: string, aad: string): Buffer

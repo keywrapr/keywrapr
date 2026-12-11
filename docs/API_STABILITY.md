@@ -29,7 +29,15 @@ Contrat pour intégrateurs et agents IA. En **1.0.x**, les éléments ci-dessous
 | Base64url sans padding | Oui |
 | AAD obligatoire (UTF-8) | Oui |
 
-Évolution post-quantique : nouveau préfixe **`pqc2.`** (non breaking pour lecteurs `pqc1.`).
+## Enveloppe `pqc2.` (depuis 1.1.0)
+
+| Élément | Stable |
+|---------|--------|
+| Préfixe `pqc2.` | Oui (1.1.x) |
+| Version octet `0x01`, ML-KEM-768 ct 1088 octets + AEAD | Oui |
+| HKDF infos `zynx-pqc2-kem-v1` / `zynx-pqc2-aead-v1` | Oui |
+
+`unseal_auto` / `zynx_unseal_auto` : stable pour dispatch par préfixe.
 
 ## Rust `zynx-core`
 

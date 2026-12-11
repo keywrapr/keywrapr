@@ -36,9 +36,17 @@ Clé SSH : configurer sur GitHub (Settings → SSH keys) ou Codeberg (Paramètre
 - GitHub : *Releases* → tag `v0.1.0` + assets `zynx` (linux/win)
 - Codeberg : *Releases* équivalent
 
-## 4. npm (plus tard, v0.8+)
+## 4. npm `@zynx/shield`
 
-Registry npm public ou GitHub Packages ; documenter dans README — hors scope du dépôt tant que `@zynx/shield` n’existe pas.
+Guide pas à pas : **[NPM_PUBLISH.md](NPM_PUBLISH.md)**.
+
+```bash
+cd crates/zynx-node
+npm login
+npm run build && npm test
+npx napi prepublish -p zynx-node --target npm --skip-gh-release
+npm publish --access public
+```
 
 ## Ne pas versionner
 

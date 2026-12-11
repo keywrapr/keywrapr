@@ -31,5 +31,9 @@ Tools: list_rules, explain_rule(rule_id), audit_repo(path, format?, severity?).
 - Node: @zynx/shield shield.mjs (init/seal/unseal) — API_STABILITY.md.
 - AAD required; master secret >= 32 bytes; ZYNX_MASTER_SECRET for initFromEnv.
 
+## Envelope pqc2. (1.1+, ML-KEM-768)
+- sealPqc2 / unsealPqc2 / unsealAuto on @zynx/shield; ENVELOPE_PQC2.md.
+- Use pqc2 for quantum-resistant key encapsulation; pqc1 unchanged.
+
 ## Stability
 Public API frozen per docs/API_STABILITY.md for 1.0.x semver.

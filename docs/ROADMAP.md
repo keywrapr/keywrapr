@@ -57,8 +57,10 @@ Dernière mise à jour : 2026-12-11
 - [x] `blank-client` consomme `@zynx/shield` seul (`file:` ou npm futur)
 - [x] `CHANGELOG.md` + `docs/SECURITY.md` + `docs/V1_RELEASE.md`
 
-## Backlog
+## Backlog (post 1.1)
 
+- [x] `pqc2.` ML-KEM-768 + doc `ENVELOPE_PQC2.md` (1.1.0)
+- [x] Procédure npm multi-OS `NPM_PUBLISH.md`
 - CBOM CycloneDX, rapport HTML (VLM-friendly)
 - Sidecar TLS hybride
 - Offre Enterprise (sans bridler Community)

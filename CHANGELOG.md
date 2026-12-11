@@ -3,6 +3,15 @@
 Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).  
 Versioning [SemVer](https://semver.org/).
 
+## [1.1.0] — 2026-12-11
+
+### Ajouté
+
+- Enveloppe **`pqc2.`** : ML-KEM-768 (FIPS 203) + XChaCha20-Poly1305 (`zynx_core::seal_pqc2`, `unseal_auto`).
+- Node : `sealPqc2`, `unsealPqc2`, `unsealAuto`.
+- **[docs/NPM_PUBLISH.md](docs/NPM_PUBLISH.md)** — publication `@zynx/shield` multi-plateforme.
+- **[docs/ENVELOPE_PQC2.md](docs/ENVELOPE_PQC2.md)**.
+
 ## [1.0.0] — 2026-12-11
 
 ### Ajouté

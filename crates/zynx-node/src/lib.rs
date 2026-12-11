@@ -3,7 +3,9 @@
 use napi::bindgen_prelude::*;
 use napi_derive::napi;
 use std::sync::OnceLock;
-use zynx_core::{seal, unseal, MasterSecret, ZynxError};
+use zynx_core::{
+    seal, seal_pqc2, unseal, unseal_auto, unseal_pqc2, MasterSecret, ZynxError,
+};
 
 static MASTER: OnceLock<MasterSecret> = OnceLock::new();
 
@@ -46,4 +48,21 @@ pub fn zynx_unseal(envelope: String, aad: String) -> Result<Buffer> {
 #[napi]
 pub fn zynx_is_initialized() -> bool {
     MASTER.get().is_some()
+}
+
+#[napi]
+pub fn zynx_seal_pqc2(plaintext: Buffer, aad: String) -> Result<String> {
+    seal_pqc2(master()?, plaintext.as_ref(), &aad).map_err(map_err)
+}
+
+#[napi]
+pub fn zynx_unseal_pqc2(envelope: String, aad: String) -> Result<Buffer> {
+    let bytes = unseal_pqc2(master()?, &envelope, &aad).map_err(map_err)?;
+    Ok(Buffer::from(bytes))
+}
+
+#[napi]
+pub fn zynx_unseal_auto(envelope: String, aad: String) -> Result<Buffer> {
+    let bytes = unseal_auto(master()?, &envelope, &aad).map_err(map_err)?;
+    Ok(Buffer::from(bytes))
 }
