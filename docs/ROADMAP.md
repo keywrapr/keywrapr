@@ -27,9 +27,9 @@ Dernière mise à jour : 2026-12-11
 
 ## Phase 2 — v0.2.0 · Agent & CI
 
-- [ ] `--format sarif`
-- [ ] `zynx explain <RULE_ID>`
-- [ ] JSON Schema publié (`schemas/audit-report.schema.json`)
+- [x] `--format sarif`
+- [x] `zynx explain <RULE_ID>`
+- [x] JSON Schema publié (`schemas/audit-report.schema.json`)
 
 ## Phase 3 — v0.3.0 · MCP & distribution
 

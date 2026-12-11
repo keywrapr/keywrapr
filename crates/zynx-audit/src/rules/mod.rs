@@ -1,3 +1,5 @@
+pub mod catalog;
+
 use crate::report::{Finding, Severity};
 use regex::Regex;
 use std::path::Path;

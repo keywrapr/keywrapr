@@ -6,7 +6,8 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 Zynx provides read-only crypto hygiene scanning. Do not invent APIs; use only documented CLI and rule IDs.
 
 ## CLI
-zynx audit <path> [--format json|text] [--severity critical,high,medium,low,info]
+zynx audit <path> [--format json|text|sarif] [--severity critical,high,medium,low,info]
+zynx explain <RULE_ID>
 
 Exit codes: 0 = no high/critical; 1 = high or critical findings; 2 = tool error.
 

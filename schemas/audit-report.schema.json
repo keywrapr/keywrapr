@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zynx.dev/schemas/audit-report-1.0.json",
+  "title": "ZynxAuditReport",
+  "type": "object",
+  "required": [
+    "tool",
+    "version",
+    "report_version",
+    "scanned_at",
+    "root",
+    "summary",
+    "findings"
+  ],
+  "properties": {
+    "tool": { "const": "zynx-audit" },
+    "version": { "type": "string" },
+    "report_version": { "const": "1.0" },
+    "scanned_at": { "type": "string", "format": "date-time" },
+    "root": { "type": "string" },
+    "summary": {
+      "type": "object",
+      "required": ["critical", "high", "medium", "low", "info"],
+      "properties": {
+        "critical": { "type": "integer", "minimum": 0 },
+        "high": { "type": "integer", "minimum": 0 },
+        "medium": { "type": "integer", "minimum": 0 },
+        "low": { "type": "integer", "minimum": 0 },
+        "info": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "severity",
+          "title",
+          "file",
+          "line",
+          "column",
+          "message",
+          "remediation"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z]+-[0-9]{3}$" },
+          "severity": {
+            "enum": ["critical", "high", "medium", "low", "info"]
+          },
+          "title": { "type": "string" },
+          "file": { "type": "string" },
+          "line": { "type": "integer", "minimum": 1 },
+          "column": { "type": "integer", "minimum": 1 },
+          "message": { "type": "string" },
+          "remediation": { "type": "string" },
+          "docs_url": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -11,6 +11,8 @@ Outil open source de cybersécurité : **audit crypto** (`zynx audit`) et, à te
 ```bash
 cargo install --path crates/zynx-audit
 zynx audit ./examples/sandbox-express-mongo --format json
+zynx audit ./examples/sandbox-express-mongo --format sarif
+zynx explain CRYPTO-001
 ```
 
 Depuis la racine du dépôt :

@@ -1,6 +1,8 @@
 use clap::{Parser, Subcommand};
 use std::path::PathBuf;
 use std::process;
+use zynx_audit::rules::catalog;
+use zynx_audit::sarif;
 use zynx_audit::{audit_path, AuditOptions};
 use zynx_audit::report::Severity;
 
@@ -26,12 +28,17 @@ enum Commands {
         )]
         severity: String,
     },
+    /// Print documentation for a rule ID (e.g. CRYPTO-001)
+    Explain {
+        rule_id: String,
+    },
 }
 
 #[derive(Clone, clap::ValueEnum)]
 enum OutputFormat {
     Text,
     Json,
+    Sarif,
 }
 
 fn main() {
@@ -49,21 +56,42 @@ fn main() {
                 Ok(report) => {
                     let code = report.exit_code();
                     match format {
-                        OutputFormat::Json => {
-                            match report.to_json_pretty() {
-                                Ok(json) => println!("{json}"),
-                                Err(e) => {
-                                    eprintln!("JSON error: {e}");
-                                    process::exit(2);
-                                }
+                        OutputFormat::Json => match report.to_json_pretty() {
+                            Ok(json) => println!("{json}"),
+                            Err(e) => {
+                                eprintln!("JSON error: {e}");
+                                process::exit(2);
                             }
-                        }
+                        },
+                        OutputFormat::Sarif => match sarif::report_to_sarif(&report) {
+                            Ok(s) => println!("{s}"),
+                            Err(e) => {
+                                eprintln!("SARIF error: {e}");
+                                process::exit(2);
+                            }
+                        },
                         OutputFormat::Text => print!("{}", report.to_text()),
                     }
                     process::exit(code);
                 }
                 Err(e) => {
                     eprintln!("{e}");
+                    process::exit(2);
+                }
+            }
+        }
+        Commands::Explain { rule_id } => {
+            match catalog::explain(&rule_id) {
+                Some(doc) => {
+                    println!("{} — {}", doc.id, doc.title);
+                    println!("Severity: {}", doc.severity);
+                    println!();
+                    println!("{}", doc.description);
+                    println!();
+                    println!("Remediation: {}", doc.remediation);
+                }
+                None => {
+                    eprintln!("Unknown rule: {rule_id}. See docs/AUDIT_RULES.md");
                     process::exit(2);
                 }
             }

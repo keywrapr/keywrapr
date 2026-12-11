@@ -1,5 +1,6 @@
 pub mod report;
 pub mod rules;
+pub mod sarif;
 pub mod scan;
 
 use report::{AuditReport, Severity};
