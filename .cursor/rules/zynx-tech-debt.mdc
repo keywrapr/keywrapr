@@ -1,0 +1,10 @@
+---
+description: Zynx — dette technique
+alwaysApply: true
+---
+
+# Dette technique (Zynx)
+
+Avant de conclure : relire `docs/TECH_DEBT.md`, mettre à jour ROADMAP si livrable.
+
+Pas de `TODO` / `FIXME` sans entrée dette.

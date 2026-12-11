@@ -1,0 +1,12 @@
+---
+description: Zynx — intégration tiers et contrats
+alwaysApply: true
+---
+
+# Intégrations (Zynx)
+
+- Tiers : paquet publié + README + `llms.txt`.
+- `ZYNX_MASTER_SECRET` : une clé par application déployée (futur seal).
+- Contrats : `AUDIT_RULES.md` + JSON `reportVersion` ; `pqc1.` à v1.0.
+
+Agents : code **uniquement** sous `Zynx/`. Pas de modification de dépôts externes.

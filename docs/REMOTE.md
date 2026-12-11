@@ -1,0 +1,45 @@
+# Publier Zynx sur GitHub ou Codeberg (plus tard)
+
+Tant que le dépôt reste **local uniquement** : rien à faire sur cette page.
+
+## Prérequis
+
+- Compte sur [GitHub](https://github.com) ou [Codeberg](https://codeberg.org)
+- Dépôt **vide** créé sur l’hébergeur (sans README/licence auto-générés, ou fusion manuelle)
+
+## 1. Initialiser le remote (une fois)
+
+```bash
+cd /chemin/vers/Zynx
+
+# GitHub (exemple)
+git remote add origin git@github.com:VOTRE_USER/zynx.git
+# ou HTTPS : git remote add origin https://github.com/VOTRE_USER/zynx.git
+
+# Codeberg (exemple)
+git remote add origin git@codeberg.org:VOTRE_USER/zynx.git
+```
+
+Vérifier : `git remote -v`
+
+## 2. Premier push
+
+```bash
+git branch -M main
+git push -u origin main
+```
+
+Clé SSH : configurer sur GitHub (Settings → SSH keys) ou Codeberg (Paramètres → Clés SSH).
+
+## 3. Releases binaires (optionnel, v0.2+)
+
+- GitHub : *Releases* → tag `v0.1.0` + assets `zynx` (linux/win)
+- Codeberg : *Releases* équivalent
+
+## 4. npm (plus tard, v0.8+)
+
+Registry npm public ou GitHub Packages ; documenter dans README — hors scope du dépôt tant que `@zynx/shield` n’existe pas.
+
+## Ne pas versionner
+
+`docs/AGILE.md` et `docs/GLOSSARY.md` restent ignorés (usage personnel).

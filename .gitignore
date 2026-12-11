@@ -1,0 +1,17 @@
+/target/
+**/*.rs.bk
+.DS_Store
+.env
+.env.*
+!.env.example
+!examples/sandbox-express-mongo/.env
+
+# Docs personnelles (non versionnées)
+/docs/AGILE.md
+/docs/GLOSSARY.md
+
+node_modules/
+dist/
+
+.idea/
+*.swp

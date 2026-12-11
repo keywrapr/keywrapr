@@ -1,0 +1,33 @@
+---
+description: Zynx — garde-fous produit et périmètre
+alwaysApply: true
+---
+
+# Garde-fous (Zynx)
+
+## Périmètre
+
+- Dépôt **autonome** : cybersécurité open-core (audit, enveloppe future).
+- Intégrable par **tout projet tiers** via paquets publiés.
+- **Interdit** : code métier d’applications clientes, leurs secrets ou URLs de prod dans ce repo.
+
+## Interdits
+
+- Crypto maison (algo, mode, courbe inventés).
+- `.env` / clés / PEM commités.
+- SaaS payant obligatoire sans validation du mainteneur.
+- GitHub Actions (CI cloud) sans accord explicite.
+- PR ou patches sur dépôts **extérieurs** à Zynx sans opt-in utilisateur.
+- Nommer des applications internes du mainteneur dans doc ou code.
+
+## Stack
+
+Rust (noyau), NAPI-RS (Node, futur), exemples sous `examples/` uniquement.
+
+## Licence & coût
+
+MIT OR Apache-2.0. Zéro € : pas de service cloud obligatoire.
+
+## Références
+
+`zynx-security.mdc` · `zynx-tests.mdc` · `docs/ROADMAP.md`

@@ -1,0 +1,28 @@
+[package]
+name = "zynx-audit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Zynx crypto hygiene scanner (read-only)"
+readme = "../../README.md"
+
+[[bin]]
+name = "zynx"
+path = "src/main.rs"
+
+[lib]
+name = "zynx_audit"
+path = "src/lib.rs"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+clap = { version = "4.5", features = ["derive"] }
+regex = "1.11"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+walkdir = "2.5"
+
+[dev-dependencies]
+assert_cmd = "2.0"
+predicates = "3.1"
+tempfile = "3.14"

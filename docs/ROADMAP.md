@@ -1,0 +1,68 @@
+# Zynx — ROADMAP
+
+Dernière mise à jour : 2026-12-11
+
+## Principes
+
+- Produit autonome, intégrable par tout projet tiers (`0.x` → semver).
+- Adoption applications internes du mainteneur : **après v1.0.0** et critères ci-dessous.
+- Licence **MIT OR Apache-2.0** ; coût **0 €** (pas de SaaS obligatoire).
+- Agent-first : `llms.txt`, JSON stable, puis SARIF + MCP.
+
+---
+
+## Phase 0 — Gouvernance
+
+- [x] ROADMAP, PRODUCT, TECH_DEBT, rules Cursor
+- [x] Dual licence MIT / Apache
+- [x] `llms.txt`, `clippy.toml`
+
+## Phase 1 — v0.1.0 · Audit
+
+- [x] `crates/zynx-audit` — `zynx audit <path>`
+- [x] Règles v0.1 + `AUDIT_RULES.md`
+- [x] JSON `reportVersion: "1.0"`
+- [x] Fixtures + sandbox express
+- [ ] Publication release binaire (optionnel)
+
+## Phase 2 — v0.2.0 · Agent & CI
+
+- [ ] `--format sarif`
+- [ ] `zynx explain <RULE_ID>`
+- [ ] JSON Schema publié (`schemas/audit-report.schema.json`)
+
+## Phase 3 — v0.3.0 · MCP & distribution
+
+- [ ] Serveur MCP (audit)
+- [ ] `@zynx/cursor-rules` ou doc pack agents
+- [ ] Prebuilds binaire audit (linux x86_64, win x64)
+
+## Phase 4 — v0.5.0 · Noyau + Node
+
+- [ ] `zynx-core` + `ENVELOPE_FORMAT.md` (`pqc1.`)
+- [ ] Vecteurs NIST ; fuzz parseur
+- [ ] `zynx-node` : init / seal / unseal
+
+## Phase 5 — v0.8.0 · Packaging
+
+- [ ] npm `@zynx/shield` + `llms.txt` embarqué
+- [ ] `examples/blank-client`
+
+## Phase 6 — v1.0.0
+
+1. API publique figée
+2. `pqc1.` stable
+3. NIST + fuzz CI verts
+4. Prebuilds auto
+5. Intégration `blank-client` via paquet seul
+6. CHANGELOG + politique correctifs sécurité
+
+## Backlog
+
+- CBOM CycloneDX, rapport HTML (VLM-friendly)
+- Sidecar TLS hybride
+- Offre Enterprise (sans bridler Community)
+
+## Hors périmètre v1
+
+TEE, FHE, ZK généraliste, MPC opérationnel, DLP LLM prod, CI cloud sans accord mainteneur.

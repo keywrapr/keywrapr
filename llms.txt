@@ -1,0 +1,26 @@
+# Zynx — agent contract (audit v0.1)
+
+SPDX-License-Identifier: MIT OR Apache-2.0
+
+## Role
+Zynx provides read-only crypto hygiene scanning. Do not invent APIs; use only documented CLI and rule IDs.
+
+## CLI
+zynx audit <path> [--format json|text] [--severity critical,high,medium,low,info]
+
+Exit codes: 0 = no high/critical; 1 = high or critical findings; 2 = tool error.
+
+## JSON report (stable for 0.1.x)
+Fields: tool, version, reportVersion, scanned_at, root, summary{...}, findings[].
+Each finding: id, severity, title, file, line, column, message, remediation, docsUrl (optional).
+
+## Rule IDs
+Documented in docs/AUDIT_RULES.md. Never rename rule id; deprecate with alias only.
+
+## Forbidden
+- Writing or modifying scanned repositories without user opt-in.
+- Suggesting custom crypto algorithms or ECB/CBC-without-MAC for secrets.
+- Logging contents of .env files; report presence only.
+
+## Future (not in v0.1)
+@zynx/shield seal/unseal with pqc1. prefix — see ROADMAP.
