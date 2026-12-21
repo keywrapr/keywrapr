@@ -53,7 +53,12 @@ fn re_token_eq() -> &'static Regex {
 }
 
 const SENSITIVE: &[&str] = &[
-    "password", "token", "secret", "key", "credential", "session",
+    "password",
+    "token",
+    "secret",
+    "key",
+    "credential",
+    "session",
 ];
 
 pub fn secret_env_committed(path: &Path, findings: &mut Vec<Finding>) {
@@ -65,8 +70,9 @@ pub fn secret_env_committed(path: &Path, findings: &mut Vec<Finding>) {
         file,
         line: 1,
         column: 1,
-        message: "Un fichier .env ou variante (hors .example) est présent dans l’arborescence scannée."
-            .to_string(),
+        message:
+            "Un fichier .env ou variante (hors .example) est présent dans l’arborescence scannée."
+                .to_string(),
         remediation: "Retirer du dépôt, ajouter à .gitignore, fournir .env.example sans secrets."
             .to_string(),
         docs_url: Some("docs/AUDIT_RULES.md#secret-001".to_string()),
@@ -126,7 +132,13 @@ fn push(
     });
 }
 
-fn check_weak_hash(rel: &Path, line: &str, line_no: u32, context: &str, findings: &mut Vec<Finding>) {
+fn check_weak_hash(
+    rel: &Path,
+    line: &str,
+    line_no: u32,
+    context: &str,
+    findings: &mut Vec<Finding>,
+) {
     if !re_md5_sha1().is_match(line) {
         return;
     }
@@ -178,7 +190,13 @@ fn check_rsa(rel: &Path, line: &str, line_no: u32, findings: &mut Vec<Finding>) 
     }
 }
 
-fn check_math_random(rel: &Path, line: &str, line_no: u32, context: &str, findings: &mut Vec<Finding>) {
+fn check_math_random(
+    rel: &Path,
+    line: &str,
+    line_no: u32,
+    context: &str,
+    findings: &mut Vec<Finding>,
+) {
     if !re_math_random().is_match(line) {
         return;
     }

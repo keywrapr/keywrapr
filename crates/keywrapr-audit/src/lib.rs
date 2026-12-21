@@ -2,6 +2,7 @@ pub mod report;
 pub mod rules;
 pub mod sarif;
 pub mod scan;
+pub mod sign_cmd;
 
 use report::{AuditReport, Severity};
 use scan::scan_tree;

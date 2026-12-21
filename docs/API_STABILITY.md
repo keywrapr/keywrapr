@@ -56,6 +56,18 @@ Les chaînes HKDF `zynx-pqc*` sont des labels de format, pas le nom du produit.
 | `shield.mjs` : `init`, `initFromEnv`, `seal`, `unseal`, `isInitialized` | Oui |
 | NAPI : `keywraprInit`, `keywraprSeal`, `keywraprUnseal`, … | Oui |
 
+## Suites et signature de rapport (ajout)
+
+Ces commandes s'ajoutent sans changer `audit` / `explain` existants.
+
+| Surface | Stable dans ce dépôt |
+|---------|----------------------|
+| `--suite standard` | Oui |
+| `--suite aes256gcm` / `cnsa2` | Refus stable (`errors:keywrapr_suite_unavailable`) |
+| `keywrapr keygen` / `verify` / `suites` | Oui |
+| Préfixe de signature `mldsa65.` et domaine `keywrapr-audit-report-v1` | Oui |
+| ML-DSA-87, AES-256-GCM | Non livrés |
+
 ## Non garanti en 1.0.x
 
 - Nouvelles règles d’audit (ajout **compatible** dans `findings`).

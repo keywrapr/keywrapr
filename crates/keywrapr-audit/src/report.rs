@@ -123,7 +123,10 @@ impl AuditReport {
 
     pub fn to_text(&self) -> String {
         let mut lines = vec![
-            format!("Keywrapr audit {} (report {})", self.version, self.report_version),
+            format!(
+                "Keywrapr audit {} (report {})",
+                self.version, self.report_version
+            ),
             format!("Root: {}", self.root),
             format!(
                 "Findings: critical={} high={} medium={} low={} info={}",

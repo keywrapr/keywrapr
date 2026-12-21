@@ -15,6 +15,8 @@ cargo install --path crates/keywrapr-audit
 keywrapr audit ./examples/sandbox-express-mongo --format json
 keywrapr audit ./examples/sandbox-express-mongo --format sarif
 keywrapr explain CRYPTO-001
+keywrapr suites
+keywrapr keygen --out report.seed
 ```
 
 Depuis la racine du dépôt :
@@ -32,6 +34,8 @@ cargo run -p keywrapr-audit -- audit ./examples/sandbox-express-mongo
 - [docs/NODE.md](docs/NODE.md)
 - [docs/NPM.md](docs/NPM.md) · [docs/NPM_PUBLISH.md](docs/NPM_PUBLISH.md)
 - [docs/ENVELOPE_PQC2.md](docs/ENVELOPE_PQC2.md)
+- [docs/SUITES.md](docs/SUITES.md) — `standard` livré ; `aes256gcm` et `cnsa2` réservés
+- [docs/AUDIT_SIGNATURE.md](docs/AUDIT_SIGNATURE.md) — ML-DSA-65 sur le JSON d'audit
 - [examples/blank-client](examples/blank-client)
 - [docs/LANGUAGES.md](docs/LANGUAGES.md) — compatibilité par langage
 - [llms.txt](llms.txt) — contrat agents IA

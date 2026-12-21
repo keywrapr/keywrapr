@@ -10,4 +10,14 @@ pub enum KeywraprError {
     EnvelopeInvalid,
     #[error("errors:keywrapr_unseal_failed")]
     UnsealFailed,
+    #[error("errors:keywrapr_suite_unavailable")]
+    SuiteUnavailable,
+    #[error("errors:keywrapr_suite_unknown")]
+    SuiteUnknown,
+    #[error("errors:keywrapr_signing_key_invalid")]
+    SigningKeyInvalid,
+    #[error("errors:keywrapr_public_key_invalid")]
+    PublicKeyInvalid,
+    #[error("errors:keywrapr_signature_invalid")]
+    SignatureInvalid,
 }

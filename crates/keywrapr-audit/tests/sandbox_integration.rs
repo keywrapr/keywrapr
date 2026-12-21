@@ -1,12 +1,12 @@
-use std::path::PathBuf;
 use keywrapr_audit::audit_path;
 use keywrapr_audit::report::Severity;
 use keywrapr_audit::AuditOptions;
+use std::path::PathBuf;
 
 #[test]
 fn sandbox_has_expected_findings() {
-    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../examples/sandbox-express-mongo");
+    let root =
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../examples/sandbox-express-mongo");
     let options = AuditOptions {
         severities: Severity::parse_list("critical,high,medium,low,info"),
     };

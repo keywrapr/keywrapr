@@ -9,6 +9,8 @@ Versioning [SemVer](https://semver.org/).
 
 - Nom public **Keywrapr** : CLI `keywrapr`, crates `keywrapr-*`, npm `@keywrapr/shield`, variable `KEYWRAPR_MASTER_SECRET`.
 - Labels HKDF du format inchangés : `zynx-pqc1-v1`, `zynx-pqc2-kem-v1`, `zynx-pqc2-aead-v1`.
+- Suites `standard` (ouverte), `aes256gcm` et `cnsa2` (nommées, refusées dans ce dépôt).
+- Signature ML-DSA-65 des rapports JSON : `keywrapr keygen`, `audit --sign-seed`, `verify`.
 
 ## [1.1.0] — 2026-12-11
 

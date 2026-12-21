@@ -1,5 +1,5 @@
-use std::path::PathBuf;
 use keywrapr_audit::scan::scan_source_for_test;
+use std::path::PathBuf;
 
 #[test]
 fn detects_math_random_with_token_context() {

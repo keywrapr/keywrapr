@@ -34,8 +34,7 @@ impl MasterSecret {
     fn derive_key(&self) -> [u8; KEY_LEN] {
         let hk = Hkdf::<Sha256>::new(None, &self.0);
         let mut okm = [0u8; KEY_LEN];
-        hk.expand(INFO, &mut okm)
-            .expect("hkdf expand length");
+        hk.expand(INFO, &mut okm).expect("hkdf expand length");
         okm
     }
 }

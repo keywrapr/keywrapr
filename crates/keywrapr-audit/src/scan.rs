@@ -68,10 +68,7 @@ fn scan_file(root: &Path, path: &Path, findings: &mut Vec<Finding>) -> Result<()
     }
 
     let content = fs::read_to_string(path).map_err(|e| format!("read {}: {e}", path.display()))?;
-    let rel = path
-        .strip_prefix(root)
-        .unwrap_or(path)
-        .to_path_buf();
+    let rel = path.strip_prefix(root).unwrap_or(path).to_path_buf();
     rules::scan_source(&rel, &content, findings);
     Ok(())
 }

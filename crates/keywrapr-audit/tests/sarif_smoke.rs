@@ -1,13 +1,13 @@
-use std::path::PathBuf;
 use keywrapr_audit::audit_path;
 use keywrapr_audit::report::Severity;
 use keywrapr_audit::sarif;
 use keywrapr_audit::AuditOptions;
+use std::path::PathBuf;
 
 #[test]
 fn sarif_output_is_valid_json_with_runs() {
-    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../examples/sandbox-express-mongo");
+    let root =
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../examples/sandbox-express-mongo");
     let report = audit_path(
         &root,
         &AuditOptions {

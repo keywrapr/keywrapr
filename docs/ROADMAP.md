@@ -61,9 +61,13 @@ Dernière mise à jour : 2026-12-21
 
 - [x] `pqc2.` ML-KEM-768 + doc `ENVELOPE_PQC2.md` (1.1.0)
 - [x] Procédure npm multi-OS `NPM_PUBLISH.md`
+- [x] Suites documentées ; seule `standard` est implémentée (`docs/SUITES.md`)
+- [x] Signature ML-DSA-65 du rapport JSON (`docs/AUDIT_SIGNATURE.md`)
+- [ ] Suite `aes256gcm` (AES-256-GCM + ML-KEM-768) — édition entreprise
+- [ ] Suite `cnsa2` (ML-KEM-1024 + ML-DSA-87 + AES-256-GCM) — édition entreprise
 - CBOM CycloneDX, rapport HTML (VLM-friendly)
 - Sidecar TLS hybride
-- Offre Enterprise (sans bridler Community)
+- Offre Enterprise (PKCS #11, OpenBao, sans bridler Community)
 
 ## Hors périmètre v1
 

@@ -6,10 +6,15 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 Keywrapr encrypts data with envelope encryption (`pqc1.` / `pqc2.`, ML-KEM-768) and audits cryptographic hygiene in a repository. It is not AES Key Wrap (RFC 3394). Do not rename the tool to `keywrapper` and do not invent APIs; use only documented CLI commands and rule IDs.
 
 ## CLI
-keywrapr audit <path> [--format json|text|sarif] [--severity critical,high,medium,low,info]
+keywrapr audit <path> [--format json|text|sarif] [--severity critical,high,medium,low,info] [--suite standard] [--sign-seed <file> --signature-out <file>]
 keywrapr explain <RULE_ID>
+keywrapr keygen --out <seed>
+keywrapr verify --report <json> --signature <sig> --public-key <pub>
+keywrapr suites
 
-Exit codes: 0 = no high/critical; 1 = high or critical findings; 2 = tool error.
+Exit codes: 0 = no high/critical (audit) or valid signature (verify); 1 = high/critical findings, or invalid signature; 2 = tool error.
+`--suite` accepts only `standard` in this repository. `aes256gcm` and `cnsa2` exit 2 (`errors:keywrapr_suite_unavailable`).
+Audit signatures are ML-DSA-65 over `keywrapr-audit-report-v1\n` plus the exact JSON bytes. See docs/AUDIT_SIGNATURE.md. Do not invent AES-256-GCM or ML-DSA-87 in this repo.
 
 ## JSON report (stable report_version 1.0 for 1.0.x)
 Fields: tool, version, reportVersion, scanned_at, root, summary{...}, findings[].
