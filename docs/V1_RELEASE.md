@@ -5,18 +5,18 @@ Sans CI cloud (conforme garde-fous). À exécuter sur la machine de release.
 ## 1. Qualité
 
 ```bash
-# Depuis la racine Zynx
+# Depuis la racine Keywrapr
 ./scripts/check-release.sh
 # ou
 pwsh -File scripts/check-release.ps1
 ```
 
-Inclut : `cargo test --workspace`, `clippy -D warnings`, `@zynx/shield` npm test, `blank-client` test.
+Inclut : `cargo test --workspace`, `clippy -D warnings`, `@keywrapr/shield` npm test, `blank-client` test.
 
 ## 2. Fuzz (optionnel, nightly)
 
 ```bash
-cd crates/zynx-core/fuzz
+cd crates/keywrapr-core/fuzz
 cargo fuzz run unseal_envelope -- -max_total_time=120
 ```
 
@@ -28,12 +28,12 @@ Voir `FUZZ.md`. Non bloquant si nightly non installé — noter dans notes de re
 pwsh -File scripts/build-release.ps1
 ```
 
-Artefacts : `target/release/zynx.exe`, `zynx-mcp.exe` (adapter sur Linux).
+Artefacts : `target/release/keywrapr.exe`, `keywrapr-mcp.exe` (adapter sur Linux).
 
 ## 4. Addon npm (plateforme courante)
 
 ```bash
-cd crates/zynx-node
+cd crates/keywrapr-node
 npm run build
 ```
 
@@ -42,7 +42,7 @@ Les `.node` ne sont **pas** commités ; joindre aux assets de release ou publier
 ## 5. Tag Git
 
 ```bash
-git tag -a v1.0.0 -m "Zynx 1.0.0 — audit + pqc1. + @zynx/shield"
+git tag -a v1.0.0 -m "Keywrapr 1.0.0 — audit + pqc1. + @keywrapr/shield"
 ```
 
 Voir `REMOTE.md` pour push et GitHub/Codeberg Releases.

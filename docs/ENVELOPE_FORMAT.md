@@ -2,7 +2,7 @@
 
 Version **1** du blob stocké côté application (champ DB, fichier, etc.).
 
-**Statut Zynx 1.0** : format **figé** — voir `API_STABILITY.md`. Évolution PQC = préfixe `pqc2.` séparé.
+**Statut Keywrapr 1.0** : format **figé** — voir `API_STABILITY.md`. Évolution PQC = préfixe `pqc2.` séparé.
 
 ## Préfixe
 
@@ -21,8 +21,9 @@ Décodé, le payload binaire est :
 
 ## Clé
 
-- Entrée : `ZYNX_MASTER_SECRET` (≥ 32 octets recommandés).
+- Entrée : `KEYWRAPR_MASTER_SECRET` (≥ 32 octets recommandés).
 - Dérivation : HKDF-SHA256 avec info `zynx-pqc1-v1` + sel optionnel par déploiement (constant SDK).
+- Le label `zynx-pqc1-v1` est un séparateur de domaine **figé dans le format**. Il ne suit pas le nom du produit.
 
 ## AAD (obligatoire)
 

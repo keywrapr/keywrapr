@@ -1,0 +1,27 @@
+---
+description: Keywrapr — sécurité produit et cryptographie
+alwaysApply: true
+---
+
+# Sécurité (Keywrapr)
+
+## Règle d’or
+
+Pas de fuite de secrets dans logs, JSON client ou rapports (pas de contenu `.env`, pas de clés).
+
+## Audit CLI
+
+- Read-only sur le dépôt scanné.
+- Respect `.gitignore` ; fichiers `.env` : signaler présence, pas le contenu.
+
+## Cryptographie (futur keywrapr-core)
+
+- Crates autorisées NIST/rustls ecosystem ; pas de crypto maison.
+- `subtle`, `zeroize`, `OsRng`, AAD obligatoire, préfixe `pqc1.`.
+- FFI : handles opaques vers JS.
+
+## Supply chain
+
+- Licences MIT/Apache préférées pour dépendances core.
+
+Changement `keywrapr-core`, FFI, `pqc1.` ou schéma JSON : tests + pas d’auto-fix crypto sans accord.

@@ -20,4 +20,4 @@ Les `id` ne sont **pas renommés** ; une règle obsolète reçoit un alias docum
 
 ## Docs
 
-`zynx explain CRYPTO-001` — prévu v0.2.
+`keywrapr explain CRYPTO-001` — prévu v0.2.

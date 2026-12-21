@@ -17,8 +17,9 @@ Base64 URL-safe sans padding, comme `pqc1.`.
 
 ## Clés
 
-- **Paire ML-KEM** : seed 64 octets via HKDF-SHA256 sur `ZYNX_MASTER_SECRET`, info `zynx-pqc2-kem-v1` → `MlKem768::from_seed`.
+- **Paire ML-KEM** : seed 64 octets via HKDF-SHA256 sur `KEYWRAPR_MASTER_SECRET`, info `zynx-pqc2-kem-v1` → `MlKem768::from_seed`.
 - **Clé AEAD** : HKDF sur le secret partagé ML-KEM, info `zynx-pqc2-aead-v1`.
+- Les labels `zynx-pqc2-kem-v1` et `zynx-pqc2-aead-v1` sont figés dans le format. Ils ne suivent pas le nom du produit.
 
 ## AAD
 
@@ -26,8 +27,8 @@ Identique à `pqc1.` : chaîne UTF-8 obligatoire, identique au déchiffrement.
 
 ## API
 
-- Rust : `zynx_core::seal_pqc2` / `unseal_pqc2` ; `unseal_auto` pour les deux préfixes.
-- Node : `sealPqc2`, `unsealPqc2`, `unsealAuto` dans `@zynx/shield`.
+- Rust : `keywrapr_core::seal_pqc2` / `unseal_pqc2` ; `unseal_auto` pour les deux préfixes.
+- Node : `sealPqc2`, `unsealPqc2`, `unsealAuto` dans `@keywrapr/shield`.
 
 ## Choix produit
 

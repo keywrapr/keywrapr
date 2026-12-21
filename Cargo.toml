@@ -1,12 +1,12 @@
 [workspace]
 resolver = "2"
 members = [
-  "crates/zynx-audit",
-  "crates/zynx-mcp",
-  "crates/zynx-core",
-  "crates/zynx-node",
+  "crates/keywrapr-audit",
+  "crates/keywrapr-mcp",
+  "crates/keywrapr-core",
+  "crates/keywrapr-node",
 ]
-default-members = ["crates/zynx-audit", "crates/zynx-mcp", "crates/zynx-core"]
+default-members = ["crates/keywrapr-audit", "crates/keywrapr-mcp", "crates/keywrapr-core"]
 
 [workspace.package]
 version = "1.1.0"

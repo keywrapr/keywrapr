@@ -11,7 +11,7 @@
 
 1. **Ne pas** ouvrir d’issue publique pour un problème exploitable (crypto, contournement seal, fuite de secret via API).
 2. Contacter le mainteneur par canal privé (email / message direct — voir `docs/REMOTE.md` quand le remote est configuré).
-3. Inclure : version (`zynx --version` / tag Git), OS, étapes de reproduction, impact estimé.
+3. Inclure : version (`keywrapr --version` / tag Git), OS, étapes de reproduction, impact estimé.
 
 Délai cible de première réponse : **7 jours** (projet solo, best effort).
 
@@ -19,10 +19,10 @@ Délai cible de première réponse : **7 jours** (projet solo, best effort).
 
 | Dans le scope | Hors scope |
 |---------------|------------|
-| `zynx-core` (AEAD, HKDF, parse `pqc1.`) | Apps tierces qui intègrent Zynx |
-| `zynx-audit` (faux négatifs critiques) | Scanners génériques non listés dans `AUDIT_RULES.md` |
-| `@zynx/shield` (NAPI, gestion secret) | Clés commitées par l’utilisateur dans son dépôt |
-| `zynx-mcp` (chemins arbitraires **lecture seule** sur opt-in agent) | Modèle de menace réseau de ton API métier |
+| `keywrapr-core` (AEAD, HKDF, parse `pqc1.`) | Apps tierces qui intègrent Keywrapr |
+| `keywrapr-audit` (faux négatifs critiques) | Scanners génériques non listés dans `AUDIT_RULES.md` |
+| `@keywrapr/shield` (NAPI, gestion secret) | Clés commitées par l’utilisateur dans son dépôt |
+| `keywrapr-mcp` (chemins arbitraires **lecture seule** sur opt-in agent) | Modèle de menace réseau de ton API métier |
 
 ## Correctifs
 
@@ -32,6 +32,6 @@ Délai cible de première réponse : **7 jours** (projet solo, best effort).
 
 ## Bonnes pratiques intégrateur
 
-- `ZYNX_MASTER_SECRET` ≥ 32 octets, unique par déploiement, jamais en Git.
+- `KEYWRAPR_MASTER_SECRET` ≥ 32 octets, unique par déploiement, jamais en Git.
 - AAD stable par champ logique (`app:id|field:name`).
-- Auditer avant release : `zynx audit` + `scripts/check-release`.
+- Auditer avant release : `keywrapr audit` + `scripts/check-release`.

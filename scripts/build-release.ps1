@@ -1,16 +1,16 @@
-# Build release binaries for Zynx (Windows host)
+# Build release binaries for Keywrapr (Windows host)
 $ErrorActionPreference = "Stop"
 Set-Location (Join-Path $PSScriptRoot "..")
 
 Write-Host "== Rust CLI + MCP (release) =="
-cargo build --release -p zynx-audit -p zynx-mcp
+cargo build --release -p keywrapr-audit -p keywrapr-mcp
 
-Write-Host "== @zynx/shield native (release) =="
-Push-Location crates\zynx-node
+Write-Host "== @keywrapr/shield native (release) =="
+Push-Location crates\keywrapr-node
 npm run build
 Pop-Location
 
 Write-Host "Built:"
-Write-Host "  target\release\zynx.exe"
-Write-Host "  target\release\zynx-mcp.exe"
-Write-Host "  crates\zynx-node\zynx-node.*.node (local, gitignored)"
+Write-Host "  target\release\keywrapr.exe"
+Write-Host "  target\release\keywrapr-mcp.exe"
+Write-Host "  crates\keywrapr-node\keywrapr-node.*.node (local, gitignored)"

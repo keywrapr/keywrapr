@@ -1,4 +1,4 @@
-# Publier Zynx sur GitHub ou Codeberg (plus tard)
+# Publier Keywrapr sur GitHub ou Codeberg (plus tard)
 
 Tant que le dépôt reste **local uniquement** : rien à faire sur cette page.
 
@@ -10,14 +10,14 @@ Tant que le dépôt reste **local uniquement** : rien à faire sur cette page.
 ## 1. Initialiser le remote (une fois)
 
 ```bash
-cd /chemin/vers/Zynx
+cd /chemin/vers/Keywrapr
 
 # GitHub (exemple)
-git remote add origin git@github.com:VOTRE_USER/zynx.git
-# ou HTTPS : git remote add origin https://github.com/VOTRE_USER/zynx.git
+git remote add origin git@github.com:VOTRE_USER/keywrapr.git
+# ou HTTPS : git remote add origin https://github.com/VOTRE_USER/keywrapr.git
 
 # Codeberg (exemple)
-git remote add origin git@codeberg.org:VOTRE_USER/zynx.git
+git remote add origin git@codeberg.org:VOTRE_USER/keywrapr.git
 ```
 
 Vérifier : `git remote -v`
@@ -33,18 +33,18 @@ Clé SSH : configurer sur GitHub (Settings → SSH keys) ou Codeberg (Paramètre
 
 ## 3. Releases binaires (optionnel, v0.2+)
 
-- GitHub : *Releases* → tag `v0.1.0` + assets `zynx` (linux/win)
+- GitHub : *Releases* → tag `v0.1.0` + assets `keywrapr` (linux/win)
 - Codeberg : *Releases* équivalent
 
-## 4. npm `@zynx/shield`
+## 4. npm `@keywrapr/shield`
 
 Guide pas à pas : **[NPM_PUBLISH.md](NPM_PUBLISH.md)**.
 
 ```bash
-cd crates/zynx-node
+cd crates/keywrapr-node
 npm login
 npm run build && npm test
-npx napi prepublish -p zynx-node --target npm --skip-gh-release
+npx napi prepublish -p keywrapr-node --target npm --skip-gh-release
 npm publish --access public
 ```
 

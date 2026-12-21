@@ -3,23 +3,30 @@
 Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).  
 Versioning [SemVer](https://semver.org/).
 
+## [Non publié]
+
+### Changé
+
+- Nom public **Keywrapr** : CLI `keywrapr`, crates `keywrapr-*`, npm `@keywrapr/shield`, variable `KEYWRAPR_MASTER_SECRET`.
+- Labels HKDF du format inchangés : `zynx-pqc1-v1`, `zynx-pqc2-kem-v1`, `zynx-pqc2-aead-v1`.
+
 ## [1.1.0] — 2026-12-11
 
 ### Ajouté
 
-- Enveloppe **`pqc2.`** : ML-KEM-768 (FIPS 203) + XChaCha20-Poly1305 (`zynx_core::seal_pqc2`, `unseal_auto`).
+- Enveloppe **`pqc2.`** : ML-KEM-768 (FIPS 203) + XChaCha20-Poly1305 (`keywrapr_core::seal_pqc2`, `unseal_auto`).
 - Node : `sealPqc2`, `unsealPqc2`, `unsealAuto`.
-- **[docs/NPM_PUBLISH.md](docs/NPM_PUBLISH.md)** — publication `@zynx/shield` multi-plateforme.
+- **[docs/NPM_PUBLISH.md](docs/NPM_PUBLISH.md)** — publication `@keywrapr/shield` multi-plateforme.
 - **[docs/ENVELOPE_PQC2.md](docs/ENVELOPE_PQC2.md)**.
 
 ## [1.0.0] — 2026-12-11
 
 ### Ajouté
 
-- **Audit** : CLI `zynx audit` / `zynx explain`, sorties text, JSON (`reportVersion` **1.0**), SARIF.
-- **MCP** : `zynx-mcp` (`list_rules`, `explain_rule`, `audit_repo`).
-- **Noyau** : `zynx-core`, enveloppe **`pqc1.`** (XChaCha20-Poly1305 + HKDF, AAD obligatoire).
-- **Node** : npm **`@zynx/shield`** (NAPI + `shield.mjs`), `llms.txt` embarqué.
+- **Audit** : CLI `keywrapr audit` / `keywrapr explain`, sorties text, JSON (`reportVersion` **1.0**), SARIF.
+- **MCP** : `keywrapr-mcp` (`list_rules`, `explain_rule`, `audit_repo`).
+- **Noyau** : `keywrapr-core`, enveloppe **`pqc1.`** (XChaCha20-Poly1305 + HKDF, AAD obligatoire).
+- **Node** : npm **`@keywrapr/shield`** (NAPI + `shield.mjs`), `llms.txt` embarqué.
 - **Exemples** : `examples/sandbox-express-mongo`, `examples/blank-client`.
 - **Docs** : `API_STABILITY.md`, `SECURITY.md`, `ENVELOPE_FORMAT.md`, `NPM.md`, `FUZZ.md`, `LANGUAGES.md`.
 - **Scripts** : `scripts/check-release.*`, extension `build-release` (npm release).
@@ -37,11 +44,11 @@ Versioning [SemVer](https://semver.org/).
 
 ## [0.8.0] — 2026-12-11
 
-- Phase packaging : `@zynx/shield`, `blank-client`.
+- Phase packaging : `@keywrapr/shield`, `blank-client`.
 
 ## [0.5.0] — 2026-12-11
 
-- `zynx-core`, `zynx-node`, vecteurs golden, cible fuzz.
+- `keywrapr-core`, `keywrapr-node`, vecteurs golden, cible fuzz.
 
 ## [0.3.0] — 2026-12-11
 

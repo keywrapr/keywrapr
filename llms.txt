@@ -1,13 +1,13 @@
-# Zynx — agent contract (v1.0)
+# Keywrapr — agent contract (v1.0)
 
 SPDX-License-Identifier: MIT OR Apache-2.0
 
 ## Role
-Zynx provides read-only crypto hygiene scanning. Do not invent APIs; use only documented CLI and rule IDs.
+Keywrapr encrypts data with envelope encryption (`pqc1.` / `pqc2.`, ML-KEM-768) and audits cryptographic hygiene in a repository. It is not AES Key Wrap (RFC 3394). Do not rename the tool to `keywrapper` and do not invent APIs; use only documented CLI commands and rule IDs.
 
 ## CLI
-zynx audit <path> [--format json|text|sarif] [--severity critical,high,medium,low,info]
-zynx explain <RULE_ID>
+keywrapr audit <path> [--format json|text|sarif] [--severity critical,high,medium,low,info]
+keywrapr explain <RULE_ID>
 
 Exit codes: 0 = no high/critical; 1 = high or critical findings; 2 = tool error.
 
@@ -23,16 +23,19 @@ Documented in docs/AUDIT_RULES.md. Never rename rule id; deprecate with alias on
 - Suggesting custom crypto algorithms or ECB/CBC-without-MAC for secrets.
 - Logging contents of .env files; report presence only.
 
-## MCP (zynx-mcp)
+## MCP (keywrapr-mcp)
 Tools: list_rules, explain_rule(rule_id), audit_repo(path, format?, severity?).
 
+## Frozen HKDF labels (not the product name)
+`zynx-pqc1-v1`, `zynx-pqc2-kem-v1`, `zynx-pqc2-aead-v1`. Do not rewrite them.
+
 ## Envelope pqc1. (stable 1.0)
-- Rust: zynx-core seal/unseal; prefix `pqc1.` — ENVELOPE_FORMAT.md.
-- Node: @zynx/shield shield.mjs (init/seal/unseal) — API_STABILITY.md.
-- AAD required; master secret >= 32 bytes; ZYNX_MASTER_SECRET for initFromEnv.
+- Rust: keywrapr-core seal/unseal; prefix `pqc1.` — ENVELOPE_FORMAT.md.
+- Node: @keywrapr/shield shield.mjs (init/seal/unseal) — API_STABILITY.md.
+- AAD required; master secret >= 32 bytes; KEYWRAPR_MASTER_SECRET for initFromEnv.
 
 ## Envelope pqc2. (1.1+, ML-KEM-768)
-- sealPqc2 / unsealPqc2 / unsealAuto on @zynx/shield; ENVELOPE_PQC2.md.
+- sealPqc2 / unsealPqc2 / unsealAuto on @keywrapr/shield; ENVELOPE_PQC2.md.
 - Use pqc2 for quantum-resistant key encapsulation; pqc1 unchanged.
 
 ## Stability

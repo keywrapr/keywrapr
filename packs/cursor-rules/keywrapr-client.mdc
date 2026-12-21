@@ -1,0 +1,21 @@
+---
+description: Utiliser Keywrapr (audit crypto) dans un projet client — coller dans .cursor/rules/
+alwaysApply: false
+---
+
+# Keywrapr (projet client)
+
+## Outils
+
+- CLI : `keywrapr audit <chemin> --format json|sarif|text`
+- MCP : binaire `keywrapr-mcp` (tools `audit_repo`, `explain_rule`, `list_rules`)
+
+## Règles
+
+- Audit **read-only** : ne pas modifier le dépôt scanné sans accord utilisateur.
+- Corriger selon `remediation` des findings ou `keywrapr explain <RULE_ID>`.
+- Pas de crypto maison ; pas de secrets dans les commits.
+
+## Référence
+
+Lire le `llms.txt` du paquet Keywrapr installé ou le dépôt Keywrapr `docs/AUDIT_RULES.md`.

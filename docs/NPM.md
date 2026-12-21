@@ -1,11 +1,11 @@
-# npm `@zynx/shield`
+# npm `@keywrapr/shield`
 
-Paquet : `crates/zynx-node` (nom npm **`@zynx/shield`**).
+Paquet : `crates/keywrapr-node` (nom npm **`@keywrapr/shield`**).
 
-## Install local (monorepo Zynx)
+## Install local (monorepo Keywrapr)
 
 ```bash
-cd crates/zynx-node
+cd crates/keywrapr-node
 npm install
 npm run build:debug   # ou npm run build (release)
 npm test
@@ -15,7 +15,7 @@ npm test
 
 ```json
 "dependencies": {
-  "@zynx/shield": "file:../chemin/vers/Zynx/crates/zynx-node"
+  "@keywrapr/shield": "file:../chemin/vers/Keywrapr/crates/keywrapr-node"
 }
 ```
 
@@ -26,7 +26,7 @@ Puis `npm install` côté consommateur — le binding **`.node`** doit exister (
 Préférer **`shield.mjs`** :
 
 ```javascript
-import { initFromEnv, seal, unseal } from "@zynx/shield/shield.mjs";
+import { initFromEnv, seal, unseal } from "@keywrapr/shield/shield.mjs";
 ```
 
 Contrat agents : `agentContract()` ou fichier `llms.txt` embarqué dans le paquet.

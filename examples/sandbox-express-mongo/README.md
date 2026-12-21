@@ -1,7 +1,7 @@
 # Sandbox Express (intentionnellement vulnérable)
 
-Démo pour `zynx audit` uniquement — ne pas déployer.
+Démo pour `keywrapr audit` uniquement — ne pas déployer.
 
 ```bash
-cargo run -p zynx-audit -- audit ./examples/sandbox-express-mongo
+cargo run -p keywrapr-audit -- audit ./examples/sandbox-express-mongo
 ```

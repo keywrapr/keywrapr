@@ -1,6 +1,6 @@
-# Zynx MCP (stdio)
+# Keywrapr MCP (stdio)
 
-Binaire : `zynx-mcp` (crate `zynx-mcp`).
+Binaire : `keywrapr-mcp` (crate `keywrapr-mcp`).
 
 ## Tools
 
@@ -13,10 +13,10 @@ Binaire : `zynx-mcp` (crate `zynx-mcp`).
 ## Build
 
 ```bash
-cargo build --release -p zynx-mcp
+cargo build --release -p keywrapr-mcp
 ```
 
-Binaire : `target/release/zynx-mcp.exe` (Windows) ou `target/release/zynx-mcp` (Linux).
+Binaire : `target/release/keywrapr-mcp.exe` (Windows) ou `target/release/keywrapr-mcp` (Linux).
 
 ## Cursor (exemple local)
 
@@ -25,8 +25,8 @@ Dans les paramètres MCP du projet ou utilisateur :
 ```json
 {
   "mcpServers": {
-    "zynx": {
-      "command": "d:/chemin/vers/Zynx/target/release/zynx-mcp.exe"
+    "keywrapr": {
+      "command": "d:/chemin/vers/Keywrapr/target/release/keywrapr-mcp.exe"
     }
   }
 }
@@ -37,10 +37,10 @@ En développement :
 ```json
 {
   "mcpServers": {
-    "zynx": {
+    "keywrapr": {
       "command": "cargo",
-      "args": ["run", "-p", "zynx-mcp", "--quiet", "--"],
-      "cwd": "d:/chemin/vers/Zynx"
+      "args": ["run", "-p", "keywrapr-mcp", "--quiet", "--"],
+      "cwd": "d:/chemin/vers/Keywrapr"
     }
   }
 }

@@ -1,6 +1,8 @@
-# Zynx
+# Keywrapr
 
-Outil open source de cybersécurité : **audit crypto** (`zynx audit`) et enveloppe de données versionnée **`pqc1.`** (`zynx-core` / bindings Node).
+Keywrapr chiffre des données par enveloppe (`pqc1.` / `pqc2.`, ML-KEM-768) et audite la crypto d’un dépôt. Ce n’est pas l’algorithme AES Key Wrap du RFC 3394.
+
+Outil open source : CLI **`keywrapr audit`**, noyau **`keywrapr-core`**, bindings Node **`@keywrapr/shield`**. Contrat agents : [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), [llms.txt](llms.txt).
 
 ## Licence
 
@@ -9,16 +11,16 @@ Outil open source de cybersécurité : **audit crypto** (`zynx audit`) et envelo
 ## Quickstart (audit)
 
 ```bash
-cargo install --path crates/zynx-audit
-zynx audit ./examples/sandbox-express-mongo --format json
-zynx audit ./examples/sandbox-express-mongo --format sarif
-zynx explain CRYPTO-001
+cargo install --path crates/keywrapr-audit
+keywrapr audit ./examples/sandbox-express-mongo --format json
+keywrapr audit ./examples/sandbox-express-mongo --format sarif
+keywrapr explain CRYPTO-001
 ```
 
 Depuis la racine du dépôt :
 
 ```bash
-cargo run -p zynx-audit -- audit ./examples/sandbox-express-mongo
+cargo run -p keywrapr-audit -- audit ./examples/sandbox-express-mongo
 ```
 
 ## Documentation
@@ -37,7 +39,7 @@ cargo run -p zynx-audit -- audit ./examples/sandbox-express-mongo
 ## MCP (agents)
 
 ```bash
-cargo build --release -p zynx-mcp
+cargo build --release -p keywrapr-mcp
 ```
 
 Configuration : [docs/MCP.md](docs/MCP.md). Pack règles client : [packs/agent-pack](packs/agent-pack).
@@ -45,7 +47,7 @@ Configuration : [docs/MCP.md](docs/MCP.md). Pack règles client : [packs/agent-p
 ## Shield (Node)
 
 ```bash
-cd crates/zynx-node && npm install && npm run build:debug && npm test
+cd crates/keywrapr-node && npm install && npm run build:debug && npm test
 ```
 
 Exemple : [examples/blank-client](examples/blank-client).

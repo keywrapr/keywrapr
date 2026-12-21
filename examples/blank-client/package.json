@@ -1,14 +1,14 @@
 {
-  "name": "zynx-blank-client",
+  "name": "keywrapr-blank-client",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Minimal Express demo using @zynx/shield (local file dependency)",
+  "description": "Minimal Express demo using @keywrapr/shield (local file dependency)",
   "scripts": {
     "start": "node --env-file=.env server.mjs",
     "test": "node test_roundtrip.mjs"
   },
   "dependencies": {
-    "@zynx/shield": "file:../../crates/zynx-node"
+    "@keywrapr/shield": "file:../../crates/keywrapr-node"
   }
 }

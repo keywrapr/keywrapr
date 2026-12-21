@@ -9,8 +9,8 @@ cargo test --workspace
 echo "== cargo clippy =="
 cargo clippy --workspace -- -D warnings
 
-echo "== @zynx/shield npm test =="
-(cd crates/zynx-node && npm test)
+echo "== @keywrapr/shield npm test =="
+(cd crates/keywrapr-node && npm test)
 
 echo "== blank-client test =="
 (cd examples/blank-client && npm test)

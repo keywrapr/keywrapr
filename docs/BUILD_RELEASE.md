@@ -5,14 +5,14 @@ Conforme à la ROADMAP phase 3 — builds manuels tant que GitHub Actions n’es
 ## Audit + MCP (poste dev Windows)
 
 ```powershell
-cd Zynx
-cargo build --release -p zynx-audit -p zynx-mcp
+cd Keywrapr
+cargo build --release -p keywrapr-audit -p keywrapr-mcp
 ```
 
 Artefacts :
 
-- `target/release/zynx.exe` — CLI (`zynx audit`, `zynx explain`)
-- `target/release/zynx-mcp.exe` — serveur MCP
+- `target/release/keywrapr.exe` — CLI (`keywrapr audit`, `keywrapr explain`)
+- `target/release/keywrapr-mcp.exe` — serveur MCP
 
 ## Linux x86_64 (depuis Windows, cross-compile)
 
@@ -25,7 +25,7 @@ rustup target add x86_64-unknown-linux-gnu
 Puis (toolchain linker GNU requis, ex. WSL ou mingw) :
 
 ```bash
-cargo build --release -p zynx-audit -p zynx-mcp --target x86_64-unknown-linux-gnu
+cargo build --release -p keywrapr-audit -p keywrapr-mcp --target x86_64-unknown-linux-gnu
 ```
 
 Alternative simple : builder **sur le VPS** avec Rust installé (`curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`).
@@ -34,14 +34,14 @@ Alternative simple : builder **sur le VPS** avec Rust installé (`curl --proto '
 
 ```bash
 rustup target add aarch64-unknown-linux-gnu
-cargo build --release -p zynx-audit -p zynx-mcp --target aarch64-unknown-linux-gnu
+cargo build --release -p keywrapr-audit -p keywrapr-mcp --target aarch64-unknown-linux-gnu
 ```
 
 ## Vérification
 
 ```bash
-./zynx audit ./examples/sandbox-express-mongo
-./zynx explain CRYPTO-001
+./keywrapr audit ./examples/sandbox-express-mongo
+./keywrapr explain CRYPTO-001
 ```
 
 ## Publication GitHub / Codeberg Releases

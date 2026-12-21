@@ -1,9 +1,9 @@
 # blank-client
 
-Exemple **sans base** pour Zynx **1.0** : une seule dépendance **`@zynx/shield`**.
+Exemple **sans base** pour Keywrapr **1.0** : une seule dépendance **`@keywrapr/shield`**.
 
-- Aujourd’hui : `file:../../crates/zynx-node` (monorepo).
-- Après publish npm : `"@zynx/shield": "^1.0.0"` (même API `shield.mjs`).
+- Aujourd’hui : `file:../../crates/keywrapr-node` (monorepo).
+- Après publish npm : `"@keywrapr/shield": "^1.0.0"` (même API `shield.mjs`).
 
 ## Prérequis
 
@@ -11,7 +11,7 @@ Exemple **sans base** pour Zynx **1.0** : une seule dépendance **`@zynx/shield`
 - Binding natif compilé :
 
 ```bash
-cd ../../crates/zynx-node
+cd ../../crates/keywrapr-node
 npm install
 npm run build:debug
 ```
@@ -20,10 +20,10 @@ npm run build:debug
 
 ```bash
 cp .env.example .env
-# éditer ZYNX_MASTER_SECRET
+# éditer KEYWRAPR_MASTER_SECRET
 npm install
 npm test
 npm start
 ```
 
-`npm start` charge `ZYNX_MASTER_SECRET` via `initFromEnv()` puis affiche un JSON `{ storedPrefix, ok }`.
+`npm start` charge `KEYWRAPR_MASTER_SECRET` via `initFromEnv()` puis affiche un JSON `{ storedPrefix, ok }`.

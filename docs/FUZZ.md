@@ -10,7 +10,7 @@ Cible : **`unseal`** sur chaînes UTF-8 arbitraires (parse Base64 + AEAD) — pa
 ## Lancer
 
 ```bash
-cd crates/zynx-core/fuzz
+cd crates/keywrapr-core/fuzz
 cargo fuzz run unseal_envelope -- -max_total_time=60
 ```
 

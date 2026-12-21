@@ -1,4 +1,4 @@
-import { init, seal, unseal } from "@zynx/shield/shield.mjs";
+import { init, seal, unseal } from "@keywrapr/shield/shield.mjs";
 import assert from "node:assert/strict";
 
 init(Buffer.alloc(32, 1));

@@ -1,8 +1,8 @@
 /**
- * Démo minimale : boot → init Zynx → seal/unseal en mémoire (pas de Mongo).
- * Lance avec ZYNX_MASTER_SECRET défini (≥ 32 caractères).
+ * Démo minimale : boot → init Keywrapr → seal/unseal en mémoire (pas de Mongo).
+ * Lance avec KEYWRAPR_MASTER_SECRET défini (≥ 32 caractères).
  */
-import { initFromEnv, seal, unseal } from "@zynx/shield/shield.mjs";
+import { initFromEnv, seal, unseal } from "@keywrapr/shield/shield.mjs";
 
 initFromEnv();
 

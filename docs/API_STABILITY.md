@@ -2,17 +2,17 @@
 
 Contrat pour intégrateurs et agents IA. En **1.0.x**, les éléments ci-dessous ne changent pas de manière incompatible.
 
-## CLI `zynx-audit`
+## CLI `keywrapr-audit`
 
 | Surface | Stable |
 |---------|--------|
-| `zynx audit <path> --format text\|json\|sarif` | Oui |
-| `zynx explain <RULE_ID>` | Oui |
+| `keywrapr audit <path> --format text\|json\|sarif` | Oui |
+| `keywrapr explain <RULE_ID>` | Oui |
 | Codes de sortie 0 / 1 / 2 | Oui |
 | Champs JSON (`tool`, `version`, `report_version`, `findings[]`, …) | Oui pour `report_version: "1.0"` |
 | Identifiants de règles (`CRYPTO-001`, …) | Oui — dépréciation = alias, pas de renommage |
 
-## MCP `zynx-mcp`
+## MCP `keywrapr-mcp`
 
 | Outil | Stable |
 |-------|--------|
@@ -37,22 +37,24 @@ Contrat pour intégrateurs et agents IA. En **1.0.x**, les éléments ci-dessous
 | Version octet `0x01`, ML-KEM-768 ct 1088 octets + AEAD | Oui |
 | HKDF infos `zynx-pqc2-kem-v1` / `zynx-pqc2-aead-v1` | Oui |
 
-`unseal_auto` / `zynx_unseal_auto` : stable pour dispatch par préfixe.
+Les chaînes HKDF `zynx-pqc*` sont des labels de format, pas le nom du produit.
 
-## Rust `zynx-core`
+`unseal_auto` / `keywrapr_unseal_auto` : stable pour dispatch par préfixe.
+
+## Rust `keywrapr-core`
 
 | API publique | Stable |
 |--------------|--------|
 | `MasterSecret::from_bytes` | Oui |
 | `seal` / `unseal` | Oui |
-| `PREFIX`, `ZynxError` codes message | Oui (codes `errors:zynx_*`) |
+| `PREFIX`, `KeywraprError` codes message | Oui (codes `errors:keywrapr_*`) |
 
-## Node `@zynx/shield`
+## Node `@keywrapr/shield`
 
 | Export | Stable |
 |--------|--------|
 | `shield.mjs` : `init`, `initFromEnv`, `seal`, `unseal`, `isInitialized` | Oui |
-| NAPI : `zynxInit`, `zynxSeal`, `zynxUnseal`, … | Oui |
+| NAPI : `keywraprInit`, `keywraprSeal`, `keywraprUnseal`, … | Oui |
 
 ## Non garanti en 1.0.x
 

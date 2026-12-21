@@ -1,4 +1,4 @@
-﻿# Zynx — gate qualité avant tag release
+﻿# Keywrapr — gate qualité avant tag release
 $ErrorActionPreference = "Stop"
 Set-Location (Join-Path $PSScriptRoot "..")
 
@@ -8,8 +8,8 @@ cargo test --workspace
 Write-Host "== cargo clippy =="
 cargo clippy --workspace -- -D warnings
 
-Write-Host "== @zynx/shield npm test =="
-Push-Location crates\zynx-node
+Write-Host "== @keywrapr/shield npm test =="
+Push-Location crates\keywrapr-node
 npm test
 Pop-Location
 

@@ -1,13 +1,13 @@
-# Zynx — ROADMAP
+# Keywrapr — ROADMAP
 
-Dernière mise à jour : 2026-12-11
+Dernière mise à jour : 2026-12-21
 
 ## Principes
 
 - Produit autonome, intégrable par tout projet tiers (`0.x` → semver).
 - Adoption applications internes du mainteneur : **après v1.0.0** et critères ci-dessous.
 - Licence **MIT OR Apache-2.0** ; coût **0 €** (pas de SaaS obligatoire).
-- Agent-first : `llms.txt`, JSON stable, puis SARIF + MCP.
+- Agent-first : `AGENTS.md`, `CLAUDE.md`, `llms.txt`, JSON stable, SARIF + MCP.
 
 ---
 
@@ -19,7 +19,7 @@ Dernière mise à jour : 2026-12-11
 
 ## Phase 1 — v0.1.0 · Audit
 
-- [x] `crates/zynx-audit` — `zynx audit <path>`
+- [x] `crates/keywrapr-audit` — `keywrapr audit <path>`
 - [x] Règles v0.1 + `AUDIT_RULES.md`
 - [x] JSON `reportVersion: "1.0"`
 - [x] Fixtures + sandbox express
@@ -28,24 +28,24 @@ Dernière mise à jour : 2026-12-11
 ## Phase 2 — v0.2.0 · Agent & CI
 
 - [x] `--format sarif`
-- [x] `zynx explain <RULE_ID>`
+- [x] `keywrapr explain <RULE_ID>`
 - [x] JSON Schema publié (`schemas/audit-report.schema.json`)
 
 ## Phase 3 — v0.3.0 · MCP & distribution
 
-- [x] Serveur MCP (audit) — `crates/zynx-mcp`, `docs/MCP.md`
+- [x] Serveur MCP (audit) — `crates/keywrapr-mcp`, `docs/MCP.md`
 - [x] Pack agents — `packs/cursor-rules`, `packs/agent-pack`
 - [x] Prebuilds (doc + scripts) — `docs/BUILD_RELEASE.md`, `scripts/build-release.*`
 
 ## Phase 4 — v0.4.0 / v0.5.0 · Noyau + Node
 
-- [x] `zynx-core` + `ENVELOPE_FORMAT.md` (`pqc1.` AEAD classique)
+- [x] `keywrapr-core` + `ENVELOPE_FORMAT.md` (`pqc1.` AEAD classique)
 - [x] Vecteur golden `pqc1.` + cible `cargo-fuzz` (`docs/FUZZ.md`) — PQC NIST = avec `pqc2.`
-- [x] `zynx-node` : init / seal / unseal (NAPI) — `docs/NODE.md`
+- [x] `keywrapr-node` : init / seal / unseal (NAPI) — `docs/NODE.md`
 
 ## Phase 5 — v0.8.0 · Packaging
 
-- [x] npm `@zynx/shield` + `llms.txt` embarqué — `crates/zynx-node`, `docs/NPM.md`
+- [x] npm `@keywrapr/shield` + `llms.txt` embarqué — `crates/keywrapr-node`, `docs/NPM.md`
 - [x] `examples/blank-client`
 
 ## Phase 6 — v1.0.0
@@ -54,7 +54,7 @@ Dernière mise à jour : 2026-12-11
 - [x] `pqc1.` stable — `ENVELOPE_FORMAT.md` + vecteur golden
 - [x] Fuzz local documenté + gate `scripts/check-release` — PQC NIST = `pqc2.` backlog
 - [x] Prebuilds via `build-release` (local ; CI cloud sans accord)
-- [x] `blank-client` consomme `@zynx/shield` seul (`file:` ou npm futur)
+- [x] `blank-client` consomme `@keywrapr/shield` seul (`file:` ou npm futur)
 - [x] `CHANGELOG.md` + `docs/SECURITY.md` + `docs/V1_RELEASE.md`
 
 ## Backlog (post 1.1)

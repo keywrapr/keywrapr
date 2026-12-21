@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://zynx.dev/schemas/audit-report-1.0.json",
-  "title": "ZynxAuditReport",
+  "$id": "https://keywrapr.dev/schemas/audit-report-1.0.json",
+  "title": "KeywraprAuditReport",
   "type": "object",
   "required": [
     "tool",
@@ -13,7 +13,7 @@
     "findings"
   ],
   "properties": {
-    "tool": { "const": "zynx-audit" },
+    "tool": { "const": "keywrapr-audit" },
     "version": { "type": "string" },
     "report_version": { "const": "1.0" },
     "scanned_at": { "type": "string", "format": "date-time" },
