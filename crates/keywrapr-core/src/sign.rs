@@ -91,4 +91,39 @@ mod tests {
             Err(KeywraprError::SignatureInvalid)
         ));
     }
+
+    #[test]
+    fn rejects_bad_key_and_signature() {
+        let seed = [0x11u8; SEED_LEN];
+        let report = b"{\"tool\":\"keywrapr-audit\"}\n";
+        let signature = sign_audit_report(&seed, report).unwrap();
+        assert!(matches!(
+            verify_audit_report(&[0u8; 8], report, &signature),
+            Err(KeywraprError::PublicKeyInvalid)
+        ));
+        assert!(matches!(
+            verify_audit_report(&verifying_key_bytes(&seed).unwrap(), report, "not-a-sig"),
+            Err(KeywraprError::SignatureInvalid)
+        ));
+        assert!(matches!(
+            verify_audit_report(&verifying_key_bytes(&seed).unwrap(), report, "mldsa65.aaaa"),
+            Err(KeywraprError::SignatureInvalid)
+        ));
+        let other = verifying_key_bytes(&[0x22u8; SEED_LEN]).unwrap();
+        assert!(matches!(
+            verify_audit_report(&other, report, &signature),
+            Err(KeywraprError::SignatureInvalid)
+        ));
+    }
+
+    #[test]
+    fn frozen_signature_matches_seed() {
+        const REPORT: &[u8] = b"{\"tool\":\"keywrapr-audit\",\"report_version\":\"1.0\"}\n";
+        const SIGNATURE: &str = include_str!("../fixtures/mldsa65_audit_v1.txt");
+        const PUBLIC_KEY: &[u8] = include_bytes!("../fixtures/mldsa65_audit_v1.pub");
+        let seed = [0x11u8; SEED_LEN];
+        let again = sign_audit_report(&seed, REPORT).unwrap();
+        assert_eq!(again, SIGNATURE.trim());
+        verify_audit_report(PUBLIC_KEY, REPORT, SIGNATURE).unwrap();
+    }
 }

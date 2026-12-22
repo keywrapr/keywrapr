@@ -22,3 +22,7 @@ hex = "0.4"
 [[example]]
 name = "gen_golden"
 path = "examples/gen_golden.rs"
+
+[[example]]
+name = "gen_frozen"
+path = "examples/gen_frozen.rs"

@@ -107,9 +107,9 @@ fn main() {
                                                 process::exit(2);
                                             }
                                         }
-                                        Err(e) => {
-                                            eprintln!("{e}");
-                                            process::exit(2);
+                                        Err(error) => {
+                                            eprintln!("{error}");
+                                            process::exit(error.exit_code());
                                         }
                                     }
                                 }
@@ -155,9 +155,9 @@ fn main() {
             Ok(public_path) => {
                 println!("{}", public_path.display());
             }
-            Err(e) => {
-                eprintln!("{e}");
-                process::exit(2);
+            Err(error) => {
+                eprintln!("{error}");
+                process::exit(error.exit_code());
             }
         },
         Commands::Verify {
@@ -166,13 +166,9 @@ fn main() {
             public_key,
         } => match sign_cmd::verify_files(&report, &signature, &public_key) {
             Ok(()) => {}
-            Err(e) => {
-                eprintln!("{e}");
-                let code = if e.contains("errors:keywrapr_signature_invalid") {
-                    1
-                } else {
-                    2
-                };
+            Err(error) => {
+                let code = error.exit_code();
+                eprintln!("{error}");
                 process::exit(code);
             }
         },

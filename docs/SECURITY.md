@@ -19,7 +19,7 @@ Délai cible de première réponse : **7 jours** (projet solo, best effort).
 
 | Dans le scope | Hors scope |
 |---------------|------------|
-| `keywrapr-core` (AEAD, HKDF, parse `pqc1.`) | Apps tierces qui intègrent Keywrapr |
+| `keywrapr-core` (AEAD `pqc1.` / `pqc2.`, HKDF, signature ML-DSA-65 des rapports) | Apps tierces qui intègrent Keywrapr |
 | `keywrapr-audit` (faux négatifs critiques) | Scanners génériques non listés dans `AUDIT_RULES.md` |
 | `@keywrapr/shield` (NAPI, gestion secret) | Clés commitées par l’utilisateur dans son dépôt |
 | `keywrapr-mcp` (chemins arbitraires **lecture seule** sur opt-in agent) | Modèle de menace réseau de ton API métier |
@@ -33,5 +33,7 @@ Délai cible de première réponse : **7 jours** (projet solo, best effort).
 ## Bonnes pratiques intégrateur
 
 - `KEYWRAPR_MASTER_SECRET` ≥ 32 octets, unique par déploiement, jamais en Git.
+- La seed `keywrapr keygen` est une clé privée ML-DSA-65. Même règle : jamais en Git. Le fichier est restreint à l'utilisateur (mode `0600` sur Unix, ACL via `icacls` sur Windows).
 - AAD stable par champ logique (`app:id|field:name`).
 - Auditer avant release : `keywrapr audit` + `scripts/check-release`.
+- La crate `ml-dsa` 0.1 n'a pas d'audit indépendant. Elle ne signe que les rapports JSON, pas les clés de chiffrement. Voir `docs/TECH_DEBT.md`.

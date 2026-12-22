@@ -12,6 +12,7 @@ Les `id` ne sont **pas renommés** ; une règle obsolète reçoit un alias docum
 | TIMING-001 | medium | Comparaison `==` sur jetons/MAC | `timingSafeEqual` / `ct_eq` |
 | SECRET-001 | critical | Fichier `.env` versionné | Retirer du dépôt, utiliser `.env.example` |
 | ENV-001 | low | Secret dev faible en prod | Gardes `NODE_ENV`, secret ≥ 32 octets |
+| SCAN-001 | info | Fichier source > 1 Mo ignoré | Découper ou exclure le fichier |
 
 ## Contexte
 

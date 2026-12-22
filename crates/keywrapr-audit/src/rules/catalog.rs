@@ -57,6 +57,13 @@ pub const RULES: &[RuleDoc] = &[
         remediation: "Retirer du VCS, .gitignore, fournir .env.example.",
     },
     RuleDoc {
+        id: "SCAN-001",
+        severity: "info",
+        title: "Fichier trop volumineux ignoré",
+        description: "Le scanner ne lit pas un fichier source au-delà de 1 Mo.",
+        remediation: "Découper le fichier ou l'exclure du dépôt scanné.",
+    },
+    RuleDoc {
         id: "ENV-001",
         severity: "low",
         title: "Secret de développement faible",

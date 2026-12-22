@@ -11,6 +11,8 @@ Versioning [SemVer](https://semver.org/).
 - Labels HKDF du format inchangés : `zynx-pqc1-v1`, `zynx-pqc2-kem-v1`, `zynx-pqc2-aead-v1`.
 - Suites `standard` (ouverte), `aes256gcm` et `cnsa2` (nommées, refusées dans ce dépôt).
 - Signature ML-DSA-65 des rapports JSON : `keywrapr keygen`, `audit --sign-seed`, `verify`.
+- Vecteurs figés `pqc2.` et ML-DSA-65, seed effacée après usage, fichier seed restreint à l'utilisateur.
+- Le scanner ignore les sources de plus de 1 Mo (`SCAN-001`).
 
 ## [1.1.0] — 2026-12-11
 

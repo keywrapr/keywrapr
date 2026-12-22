@@ -7,6 +7,7 @@ use walkdir::WalkDir;
 const SCAN_EXTENSIONS: &[&str] = &[
     "ts", "tsx", "js", "jsx", "mjs", "cjs", "py", "go", "rs", "env",
 ];
+const MAX_SCAN_BYTES: u64 = 1_048_576;
 
 pub fn scan_tree(root: &Path, findings: &mut Vec<Finding>) -> Result<(), String> {
     for entry in WalkDir::new(root)
@@ -67,8 +68,26 @@ fn scan_file(root: &Path, path: &Path, findings: &mut Vec<Finding>) -> Result<()
         return Ok(());
     }
 
-    let content = fs::read_to_string(path).map_err(|e| format!("read {}: {e}", path.display()))?;
+    let len = fs::metadata(path)
+        .map_err(|e| format!("stat {}: {e}", path.display()))?
+        .len();
     let rel = path.strip_prefix(root).unwrap_or(path).to_path_buf();
+    if len > MAX_SCAN_BYTES {
+        findings.push(Finding {
+            id: "SCAN-001".to_string(),
+            severity: crate::report::Severity::Info,
+            title: "Fichier trop volumineux ignoré".to_string(),
+            file: rel.display().to_string(),
+            line: 1,
+            column: 1,
+            message: format!("Fichier de {len} octets ignoré (plafond {MAX_SCAN_BYTES})."),
+            remediation: "Découper le fichier ou l'exclure du dépôt scanné.".to_string(),
+            docs_url: Some("docs/AUDIT_RULES.md#scan-001".to_string()),
+        });
+        return Ok(());
+    }
+
+    let content = fs::read_to_string(path).map_err(|e| format!("read {}: {e}", path.display()))?;
     rules::scan_source(&rel, &content, findings);
     Ok(())
 }

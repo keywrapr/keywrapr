@@ -18,3 +18,11 @@ test = false
 doc = false
 bench = false
 autobins = false
+
+[[bin]]
+name = "unseal_pqc2"
+path = "fuzz_targets/unseal_pqc2.rs"
+test = false
+doc = false
+bench = false
+autobins = false
