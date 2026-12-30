@@ -1,7 +1,7 @@
 {
   "name": "@keywrapr/shield",
   "version": "1.1.0",
-  "description": "Keywrapr envelope pqc1. for Node.js (NAPI + ergonomic API)",
+  "description": "Keywrapr envelopes pqc1./pqc2. (standard: ML-KEM-768 + XChaCha20-Poly1305) for Node.js — NAPI + shield.mjs",
   "license": "MIT OR Apache-2.0",
   "main": "./shield.mjs",
   "exports": {
