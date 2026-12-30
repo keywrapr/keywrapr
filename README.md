@@ -2,7 +2,7 @@
 
 Keywrapr chiffre des données par enveloppe (`pqc1.` / `pqc2.`, ML-KEM-768) et audite la crypto d’un dépôt. Ce n’est pas l’algorithme AES Key Wrap du RFC 3394.
 
-Outil open source : CLI **`keywrapr audit`**, noyau **`keywrapr-core`**, bindings Node **`@keywrapr/shield`**. Contrat agents : [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), [llms.txt](llms.txt).
+Outil open source : CLI **`keywrapr audit`**, noyau **`keywrapr-core`**, bindings Node **`@keywrapr/shield`**. Modèle **open core composable** (OSS vs offres futures) : [docs/ROADMAP.md](docs/ROADMAP.md#open-core-composable). Contrat agents : [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), [llms.txt](llms.txt).
 
 ## Licence
 
