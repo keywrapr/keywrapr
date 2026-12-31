@@ -46,15 +46,29 @@ Les chaînes HKDF `zynx-pqc*` sont des labels de format, pas le nom du produit.
 | API publique | Stable |
 |--------------|--------|
 | `MasterSecret::from_bytes` | Oui |
-| `seal` / `unseal` | Oui |
+| `seal` / `unseal` (`pqc1.`) | Oui |
+| `seal_pqc2` / `unseal_pqc2` / `unseal_auto` (`pqc2.` / dispatch) | Oui (depuis 1.1.0) |
 | `PREFIX`, `KeywraprError` codes message | Oui (codes `errors:keywrapr_*`) |
 
 ## Node `@keywrapr/shield`
 
-| Export | Stable |
-|--------|--------|
-| `shield.mjs` : `init`, `initFromEnv`, `seal`, `unseal`, `isInitialized` | Oui |
-| NAPI : `keywraprInit`, `keywraprSeal`, `keywraprUnseal`, … | Oui |
+Détail signatures : `docs/NODE.md`, `docs/LANGUAGES.md`.
+
+| Export `shield.mjs` | Stable |
+|---------------------|--------|
+| `init`, `initFromEnv`, `isInitialized` | Oui |
+| `seal`, `unseal` (`pqc1.`) | Oui |
+| `sealPqc2`, `unsealPqc2`, `unsealAuto` | Oui (depuis 1.1.0) |
+| `agentContract()` | Oui |
+| AAD obligatoire ; `errors:keywrapr_aad_required` si manquant | Oui |
+
+| Export NAPI (`index.js` / `./native`) | Stable |
+|---------------------------------------|--------|
+| `keywraprInit`, `keywraprInitFromEnv`, `keywraprIsInitialized` | Oui |
+| `keywraprSeal`, `keywraprUnseal` | Oui |
+| `keywraprSealPqc2`, `keywraprUnsealPqc2`, `keywraprUnsealAuto` | Oui (depuis 1.1.0) |
+
+Messages d’erreur d’init stables : `errors:keywrapr_not_initialized`, `errors:keywrapr_already_initialized`, `errors:keywrapr_master_secret_missing`. Pas de paramètre `recipient` ni de sélecteur de suite en API Node (suite **`standard`** implicite).
 
 ## Suites et signature de rapport (ajout)
 
@@ -76,4 +90,4 @@ Ces commandes s'ajoutent sans changer `audit` / `explain` existants.
 
 ## Agents
 
-`llms.txt` (racine + paquet shield) reflète ces contrats ; en cas de divergence, ce fichier et `AUDIT_RULES.md` / `ENVELOPE_FORMAT.md` font foi.
+`llms.txt` (racine + paquet shield) reflète ces contrats ; en cas de divergence, ce fichier et `AUDIT_RULES.md` / `ENVELOPE_FORMAT.md` / `ENVELOPE_PQC2.md` / `NODE.md` font foi.
