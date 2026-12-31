@@ -10,6 +10,9 @@
 /docs/AGILE.md
 /docs/GLOSSARY.md
 
+# Rules Cursor du mainteneur (pack public : packs/cursor-rules/)
+.cursor/
+
 node_modules/
 dist/
 # Addon NAPI (build local / publish npm)

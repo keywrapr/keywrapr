@@ -1,53 +1,32 @@
-# Publier Keywrapr sur GitHub ou Codeberg (plus tard)
+# Dépôt public et remotes
 
-Tant que le dépôt reste **local uniquement** : rien à faire sur cette page.
-
-## Prérequis
-
-- Compte sur [GitHub](https://github.com) ou [Codeberg](https://codeberg.org)
-- Dépôt **vide** créé sur l’hébergeur (sans README/licence auto-générés, ou fusion manuelle)
-
-## 1. Initialiser le remote (une fois)
+**Source de vérité :** [github.com/keywrapr/keywrapr](https://github.com/keywrapr/keywrapr)
 
 ```bash
-cd /chemin/vers/Keywrapr
-
-# GitHub (exemple)
-git remote add origin git@github.com:VOTRE_USER/keywrapr.git
-# ou HTTPS : git remote add origin https://github.com/VOTRE_USER/keywrapr.git
-
-# Codeberg (exemple)
-git remote add origin git@codeberg.org:VOTRE_USER/keywrapr.git
+git clone https://github.com/keywrapr/keywrapr.git
+cd keywrapr
 ```
 
-Vérifier : `git remote -v`
+Vérifier le remote d’un clone existant : `git remote -v` (attendu : `origin` → `https://github.com/keywrapr/keywrapr.git` ou équivalent SSH).
 
-## 2. Premier push
+## Contribuer
 
-```bash
-git branch -M main
-git push -u origin main
-```
+- Branche par changement ; pas de secrets ni `.env` réel dans les commits.
+- Qualité locale : `cargo test --workspace`, `cargo clippy --workspace -- -D warnings`.
+- Vulnérabilités : [docs/SECURITY.md](SECURITY.md) — pas d’issue publique pour un exploit crypto.
 
-Clé SSH : configurer sur GitHub (Settings → SSH keys) ou Codeberg (Paramètres → Clés SSH).
+## Releases binaires (optionnel)
 
-## 3. Releases binaires (optionnel, v0.2+)
+GitHub → *Releases* : tag semver (`v1.1.0`, …) + assets CLI. Procédure : [BUILD_RELEASE.md](BUILD_RELEASE.md), [V1_RELEASE.md](V1_RELEASE.md).
 
-- GitHub : *Releases* → tag `v0.1.0` + assets `keywrapr` (linux/win)
-- Codeberg : *Releases* équivalent
+## npm `@keywrapr/shield`
 
-## 4. npm `@keywrapr/shield`
+Guide : [NPM_PUBLISH.md](NPM_PUBLISH.md).
 
-Guide pas à pas : **[NPM_PUBLISH.md](NPM_PUBLISH.md)**.
+## Codeberg (miroir)
 
-```bash
-cd crates/keywrapr-node
-npm login
-npm run build && npm test
-npx napi prepublish -p keywrapr-node --target npm --skip-gh-release
-npm publish --access public
-```
+Un miroir Codeberg est possible ; le flux de release et la politique de sécu restent alignés sur le dépôt GitHub ci-dessus.
 
-## Ne pas versionner
+## Fichiers volontairement hors Git
 
-`docs/AGILE.md` et `docs/GLOSSARY.md` restent ignorés (usage personnel).
+`docs/AGILE.md` et `docs/GLOSSARY.md` sont ignorés (notes personnelles). Règles agents pour **projets clients** : [packs/agent-pack](../packs/agent-pack) (copier `packs/cursor-rules/keywrapr-client.mdc` dans le dépôt cible, pas les rules locales du mainteneur).

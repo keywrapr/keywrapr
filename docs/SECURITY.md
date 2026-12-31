@@ -4,13 +4,14 @@
 
 | Version | Support correctifs sécu |
 |---------|-------------------------|
-| **1.0.x** | Oui — branche stable |
-| 0.x | Best effort jusqu’à migration 1.0 |
+| **1.1.x** | Oui — branche courante |
+| **1.0.x** | Correctifs sécu sur demande (migration 1.1 recommandée) |
+| 0.x | Non supporté |
 
 ## Signaler une vulnérabilité
 
 1. **Ne pas** ouvrir d’issue publique pour un problème exploitable (crypto, contournement seal, fuite de secret via API).
-2. Contacter le mainteneur par canal privé (email / message direct — voir `docs/REMOTE.md` quand le remote est configuré).
+2. Utiliser [**GitHub Private vulnerability reporting**](https://github.com/keywrapr/keywrapr/security/advisories/new) sur le dépôt public, ou contacter le mainteneur par canal privé déjà établi.
 3. Inclure : version (`keywrapr --version` / tag Git), OS, étapes de reproduction, impact estimé.
 
 Délai cible de première réponse : **7 jours** (projet solo, best effort).
