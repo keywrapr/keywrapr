@@ -3,6 +3,8 @@ name = "keywrapr-core"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
+readme = "../../README.md"
 description = "Keywrapr envelope encryption (pqc1. + pqc2. ML-KEM)"
 
 [dependencies]
