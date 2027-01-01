@@ -6,7 +6,7 @@ Outil open source : CLI **`keywrapr audit`**, noyau **`keywrapr-core`**, binding
 
 ## Licence
 
-**MIT OR Apache-2.0** — au choix. Voir [LICENSE-MIT](LICENSE-MIT) et [LICENSE-APACHE-2.0](LICENSE-APACHE-2.0).
+**MIT OR Apache-2.0** — au choix. Voir [LICENSE-MIT](LICENSE-MIT) et [LICENSE-APACHE-2.0](LICENSE-APACHE-2.0). Pour contribuer : [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Quickstart (audit)
 
