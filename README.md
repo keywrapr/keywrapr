@@ -11,7 +11,8 @@ Outil open source : CLI **`keywrapr audit`**, noyau **`keywrapr-core`**, binding
 ## Quickstart (audit)
 
 ```bash
-cargo install --path crates/keywrapr-audit
+cargo install keywrapr
+# ou : cargo install keywrapr-audit  (même binaire `keywrapr`)
 keywrapr audit ./examples/sandbox-express-mongo --format json
 keywrapr audit ./examples/sandbox-express-mongo --format sarif
 keywrapr explain CRYPTO-001

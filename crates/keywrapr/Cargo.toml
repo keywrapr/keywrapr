@@ -1,0 +1,15 @@
+[package]
+name = "keywrapr"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+description = "Keywrapr CLI — crypto audit and hygiene (facade for keywrapr-audit)"
+
+[[bin]]
+name = "keywrapr"
+path = "src/main.rs"
+
+[dependencies]
+keywrapr-audit = { version = "1.1.1", path = "../keywrapr-audit" }

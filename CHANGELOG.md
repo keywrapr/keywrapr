@@ -3,6 +3,13 @@
 Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).  
 Versioning [SemVer](https://semver.org/).
 
+## [1.1.1] — 2027-01-02
+
+### Ajouté
+
+- Crate **`keywrapr`** sur crates.io : `cargo install keywrapr` (façade du binaire, implémentation dans `keywrapr-audit`).
+- Module public **`keywrapr_audit::cli::run`** pour réutiliser la CLI.
+
 ## [Non publié]
 
 ### Changé

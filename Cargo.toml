@@ -1,15 +1,20 @@
 [workspace]
 resolver = "2"
 members = [
+  "crates/keywrapr",
   "crates/keywrapr-audit",
   "crates/keywrapr-mcp",
   "crates/keywrapr-core",
   "crates/keywrapr-node",
 ]
-default-members = ["crates/keywrapr-audit", "crates/keywrapr-mcp", "crates/keywrapr-core"]
+default-members = [
+  "crates/keywrapr-audit",
+  "crates/keywrapr-mcp",
+  "crates/keywrapr-core",
+]
 
 [workspace.package]
-version = "1.1.0"
+version = "1.1.1"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/keywrapr/keywrapr"
