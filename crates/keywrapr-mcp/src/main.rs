@@ -1,3 +1,4 @@
+use keywrapr_mcp::{AuditParams, FixPlanParams};
 use rmcp::{
     handler::server::wrapper::Parameters,
     schemars,
@@ -7,36 +8,27 @@ use rmcp::{
     transport::stdio,
 };
 use serde::Deserialize;
-use std::path::PathBuf;
-use keywrapr_audit::report::Severity;
-use keywrapr_audit::rules::catalog;
-use keywrapr_audit::sarif;
-use keywrapr_audit::profile::AuditProfile;
-use keywrapr_audit::{audit_path, AuditOptions};
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
-struct AuditParams {
-    /// Directory to scan (read-only).
+struct AuditParamsSchema {
     path: String,
-    /// Output: json (default), text, or sarif.
-    #[serde(default = "default_format")]
+    #[serde(default = "keywrapr_mcp::default_format")]
     format: String,
-    /// Comma-separated severities: critical,high,medium,low,info
-    #[serde(default = "default_severity")]
+    #[serde(default = "keywrapr_mcp::default_severity")]
     severity: String,
+    #[serde(default = "keywrapr_mcp::default_audit_profile")]
+    profile: String,
 }
 
-fn default_format() -> String {
-    "json".to_string()
-}
-
-fn default_severity() -> String {
-    "critical,high,medium,low,info".to_string()
+#[derive(Debug, Deserialize, schemars::JsonSchema)]
+struct FixPlanParamsSchema {
+    path: String,
+    #[serde(default = "keywrapr_mcp::default_fix_profile")]
+    profile: String,
 }
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 struct ExplainParams {
-    /// Rule ID, e.g. CRYPTO-001
     rule_id: String,
 }
 
@@ -45,40 +37,37 @@ struct KeywraprMcp;
 
 #[tool_router(server_handler)]
 impl KeywraprMcp {
-    #[tool(description = "List all Keywrapr audit rule IDs with titles")]
+    #[tool(description = "List all Keywrapr audit rule IDs with structured metadata")]
     fn list_rules(&self) -> String {
-        let rows: Vec<_> = catalog::RULES
-            .iter()
-            .map(|r| serde_json::json!({ "id": r.id, "title": r.title, "severity": r.severity }))
-            .collect();
-        serde_json::to_string_pretty(&rows).unwrap_or_else(|_| "[]".to_string())
+        keywrapr_mcp::list_rules_json()
     }
 
-    #[tool(description = "Explain a Keywrapr audit rule (remediation for agents)")]
+    #[tool(description = "Explain a Keywrapr audit rule (JSON: deadline, references, migration)")]
     fn explain_rule(&self, Parameters(p): Parameters<ExplainParams>) -> Result<String, String> {
-        let doc = catalog::explain(&p.rule_id).ok_or_else(|| {
-            format!("Unknown rule {}. Use list_rules.", p.rule_id)
-        })?;
-        Ok(format!(
-            "# {} — {}\nSeverity: {}\n\n{}\n\nRemediation: {}",
-            doc.id, doc.title, doc.severity, doc.description, doc.remediation
-        ))
+        keywrapr_mcp::explain_rule_json(&p.rule_id)
     }
 
     #[tool(description = "Run Keywrapr crypto hygiene audit on a directory (read-only)")]
-    fn audit_repo(&self, Parameters(p): Parameters<AuditParams>) -> Result<String, String> {
-        let path = PathBuf::from(&p.path);
-        let options = AuditOptions {
-            severities: Severity::parse_list(&p.severity),
-            profile: AuditProfile::Default,
-        };
-        let report = audit_path(&path, &options).map_err(|e| e.to_string())?;
-        match p.format.to_lowercase().as_str() {
-            "text" => Ok(report.to_text()),
-            "sarif" => sarif::report_to_sarif(&report).map_err(|e| e.to_string()),
-            "json" => report.to_json_pretty().map_err(|e| e.to_string()),
-            other => Err(format!("Unknown format '{other}': use json, text, or sarif")),
-        }
+    fn audit_repo(&self, Parameters(p): Parameters<AuditParamsSchema>) -> Result<String, String> {
+        keywrapr_mcp::audit_repo(&AuditParams {
+            path: p.path,
+            format: p.format,
+            severity: p.severity,
+            profile: p.profile,
+        })
+    }
+
+    #[tool(
+        description = "Dry-run fix plan: Level A diffs + Level B snippets (never writes disk)"
+    )]
+    fn keywrapr_fix_plan(
+        &self,
+        Parameters(p): Parameters<FixPlanParamsSchema>,
+    ) -> Result<String, String> {
+        keywrapr_mcp::keywrapr_fix_plan_json(&FixPlanParams {
+            path: p.path,
+            profile: p.profile,
+        })
     }
 }
 

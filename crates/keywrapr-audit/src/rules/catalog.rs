@@ -186,6 +186,19 @@ pub fn explain(rule_id: &str) -> Option<&'static RuleDoc> {
     RULES.iter().find(|r| r.id.eq_ignore_ascii_case(&key))
 }
 
+pub fn rule_to_json(doc: &RuleDoc) -> serde_json::Value {
+    serde_json::json!({
+        "id": doc.id,
+        "title": doc.title,
+        "severity": doc.severity,
+        "description": doc.description,
+        "remediation": doc.remediation,
+        "deadline": doc.deadline,
+        "references": doc.references,
+        "migration": doc.migration,
+    })
+}
+
 pub fn format_explain(doc: &RuleDoc) -> String {
     let mut out = format!(
         "# {} — {}\nSeverity: {}\n\n{}\n",

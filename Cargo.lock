@@ -791,14 +791,14 @@ dependencies = [
 
 [[package]]
 name = "keywrapr"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "keywrapr-audit",
 ]
 
 [[package]]
 name = "keywrapr-audit"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "assert_cmd",
  "chrono",
@@ -815,7 +815,7 @@ dependencies = [
 
 [[package]]
 name = "keywrapr-core"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "base64 0.22.1",
  "chacha20poly1305",
@@ -831,7 +831,7 @@ dependencies = [
 
 [[package]]
 name = "keywrapr-mcp"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "anyhow",
  "keywrapr-audit",
@@ -839,12 +839,13 @@ dependencies = [
  "schemars",
  "serde",
  "serde_json",
+ "tempfile",
  "tokio",
 ]
 
 [[package]]
 name = "keywrapr-node"
-version = "1.1.1"
+version = "1.2.0"
 dependencies = [
  "keywrapr-core",
  "napi",

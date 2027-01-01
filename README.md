@@ -17,6 +17,23 @@ cargo install keywrapr-audit   # fournit la CLI `keywrapr`
 cargo install keywrapr-mcp     # serveur MCP
 ```
 
+### Boucle Détecter → Patcher → Protéger (v1.2.0)
+
+```bash
+# 1. Détecter — jalons NSA/NIST/ANSSI 2027 (CI en échec si Critical/High)
+keywrapr audit ./mon-repo --profile nist-2027 --format sarif
+
+# 2. Patcher — dry-run par défaut ; Niveau A seulement avec --apply
+keywrapr fix ./mon-repo --profile nist-2027
+keywrapr fix ./mon-repo --profile nist-2027 --format patch > keywrapr-2027.patch
+keywrapr fix ./mon-repo --profile nist-2027 --apply
+
+# 3. Protéger — chiffrement applicatif pqc2. (ML-KEM-768)
+# Node : @keywrapr/shield (sealPqc2 / unsealAuto) · Rust : keywrapr-core
+```
+
+`--profile cnsa2` = **audit** aligné CNSA 2.0 (pas la suite de chiffrement Enterprise du même nom).
+
 ### Audit CLI
 
 ```bash

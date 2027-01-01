@@ -5,6 +5,7 @@ mod level_b;
 mod patch;
 
 use crate::profile::AuditProfile;
+use crate::report::Finding;
 use crate::{audit_path, AuditOptions};
 use level_a::{line_replace_from, scan_level_a, LevelAPatch};
 use patch::{apply_line_replaces, unified_diff, write_if_changed};
@@ -37,10 +38,11 @@ pub struct FixAction {
     pub snippet: Option<String>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct FixPlan {
     pub profile: String,
+    pub findings: Vec<Finding>,
     pub actions: Vec<FixAction>,
     pub applied_deterministic: u32,
     pub remaining_guided: u32,
@@ -71,11 +73,8 @@ impl FixOutputFormat {
     }
 }
 
-pub fn fix_path(
-    root: &Path,
-    options: &FixOptions,
-    format: FixOutputFormat,
-) -> Result<FixPlan, String> {
+/// Construit un plan de remédiation sans écrire sur stdout (MCP / API).
+pub fn build_fix_plan(root: &Path, options: &FixOptions) -> Result<FixPlan, String> {
     let root = root
         .canonicalize()
         .map_err(|e| format!("Cannot read root {}: {e}", root.display()))?;
@@ -190,8 +189,9 @@ pub fn fix_path(
         .filter(|a| a.level == FixActionLevel::Guided)
         .count() as u32;
 
-    let plan = FixPlan {
+    Ok(FixPlan {
         profile: options.profile.as_report_str().to_string(),
+        findings: report.findings.clone(),
         applied_deterministic: if options.apply {
             applied
         } else {
@@ -200,8 +200,26 @@ pub fn fix_path(
         remaining_guided,
         actions,
         audit_exit_code: report.exit_code(),
-    };
+    })
+}
 
+/// Dry-run MCP : ne modifie jamais le disque.
+pub fn fix_plan_path(root: &Path, profile: AuditProfile) -> Result<FixPlan, String> {
+    build_fix_plan(
+        root,
+        &FixOptions {
+            profile,
+            apply: false,
+        },
+    )
+}
+
+pub fn fix_path(
+    root: &Path,
+    options: &FixOptions,
+    format: FixOutputFormat,
+) -> Result<FixPlan, String> {
+    let plan = build_fix_plan(root, options)?;
     render_output(&plan, format)?;
     Ok(plan)
 }

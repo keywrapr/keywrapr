@@ -3,6 +3,21 @@
 Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).  
 Versioning [SemVer](https://semver.org/).
 
+## [1.2.0] — 2027-01-01
+
+### Ajouté
+
+- **Profils d'audit** `--profile default|nist-2027|cnsa2` sur `keywrapr audit` (règles `KW-2027-001` … `007` sous `nist-2027` / `cnsa2`).
+- **`keywrapr explain`** enrichi : `deadline`, `references`, `migration` pour les règles 2027.
+- Rapport JSON : champs optionnels `profile`, `rules_evaluated` (`report_version` inchangé `1.0`).
+- **`keywrapr fix`** : remédiation Niveau A (patchs déterministes, `--apply` opt-in) et Niveau B (snippets `@keywrapr/shield` / `keywrapr-core`).
+- **SARIF** : niveaux GitHub Code Scanning + métadonnées `deadline` / `migration` sur `KW-2027-*`.
+- **MCP** : `audit_repo.profile`, nouvel outil **`keywrapr_fix_plan`** (dry-run JSON).
+
+### Changé
+
+- Catalogue étendu : `docs/AUDIT_RULES.md`, `list_rules` / `explain_rule` MCP structurés.
+
 ## [1.1.1] — 2027-01-02
 
 ### Ajouté

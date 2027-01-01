@@ -35,7 +35,7 @@ Profile cnsa2 = CNSA 2.0 audit compliance, not the Enterprise envelope suite cns
 - Logging contents of .env files; report presence only.
 
 ## MCP (keywrapr-mcp)
-Tools: list_rules, explain_rule(rule_id), audit_repo(path, format?, severity?).
+Tools: list_rules, explain_rule(rule_id), audit_repo(path, format?, severity?, profile?), keywrapr_fix_plan(path, profile?) — fix plan is always dry-run (no disk writes).
 
 ## Frozen HKDF labels (not the product name)
 `zynx-pqc1-v1`, `zynx-pqc2-kem-v1`, `zynx-pqc2-aead-v1`. Do not rewrite them.

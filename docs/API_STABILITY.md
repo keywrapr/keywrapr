@@ -7,6 +7,8 @@ Contrat pour intégrateurs et agents IA. En **1.0.x**, les éléments ci-dessous
 | Surface | Stable |
 |---------|--------|
 | `keywrapr audit <path> --format text\|json\|sarif` | Oui |
+| `keywrapr audit --profile default\|nist-2027\|cnsa2` | Oui (ajout **1.2.0**, défaut `default`) |
+| `keywrapr fix <path>` (dry-run ; `--apply` opt-in Niveau A) | Oui (ajout **1.2.0**) |
 | `keywrapr explain <RULE_ID>` | Oui |
 | Codes de sortie 0 / 1 / 2 | Oui |
 | Champs JSON (`tool`, `version`, `report_version`, `findings[]`, …) | Oui pour `report_version: "1.0"` |
@@ -18,7 +20,8 @@ Contrat pour intégrateurs et agents IA. En **1.0.x**, les éléments ci-dessous
 |-------|--------|
 | `list_rules` | Oui |
 | `explain_rule` | Oui |
-| `audit_repo` | Oui (paramètres documentés dans `MCP.md`) |
+| `audit_repo` | Oui (`profile` ajouté en **1.2.0**, défaut `default`) |
+| `keywrapr_fix_plan` | Oui (ajout **1.2.0**, dry-run uniquement) |
 
 ## Enveloppe `pqc1.`
 

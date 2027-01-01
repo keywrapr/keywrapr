@@ -6,9 +6,12 @@ Binaire : `keywrapr-mcp` (crate `keywrapr-mcp`).
 
 | Tool | Description |
 |------|-------------|
-| `list_rules` | IDs et titres des règles |
-| `explain_rule` | `rule_id` → description + remédiation |
-| `audit_repo` | `path`, optional `format` (json/sarif/text), `severity` |
+| `list_rules` | Toutes les règles (`CRYPTO-*`, `KW-2027-*`, …) avec `deadline`, `references`, `migration` |
+| `explain_rule` | `rule_id` → même métadonnées en JSON |
+| `audit_repo` | `path`, `format` (json/sarif/text), `severity`, **`profile`** (`default` \| `nist-2027` \| `cnsa2`, défaut `default`) |
+| `keywrapr_fix_plan` | `path`, **`profile`** (défaut `nist-2027`) — **dry-run strict** : JSON `FixPlan` (findings, diffs Niveau A, snippets Niveau B), **jamais d'écriture disque** |
+
+Le profil **`cnsa2`** est un **audit de conformité CNSA 2.0** (distinct de la suite d'enveloppe Enterprise `cnsa2`, non implémentée en OSS).
 
 ## Build
 

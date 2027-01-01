@@ -7,6 +7,10 @@ repository.workspace = true
 readme = "../../README.md"
 description = "MCP server for Keywrapr audit tools (stdio)"
 
+[lib]
+name = "keywrapr_mcp"
+path = "src/lib.rs"
+
 [[bin]]
 name = "keywrapr-mcp"
 path = "src/main.rs"
@@ -18,4 +22,7 @@ schemars = "1.0"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 tokio = { version = "1.43", features = ["macros", "rt-multi-thread"] }
-keywrapr-audit = { version = "1.1.1", path = "../keywrapr-audit" }
+keywrapr-audit = { version = "1.2.0", path = "../keywrapr-audit" }
+
+[dev-dependencies]
+tempfile = "3.14"
