@@ -1,0 +1,1 @@
+const doc = "bn254 curve demo"; // keywrapr:ignore pairing sample

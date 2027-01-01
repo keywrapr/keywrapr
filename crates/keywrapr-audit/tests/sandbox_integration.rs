@@ -1,4 +1,5 @@
 use keywrapr_audit::audit_path;
+use keywrapr_audit::profile::AuditProfile;
 use keywrapr_audit::report::Severity;
 use keywrapr_audit::AuditOptions;
 use std::path::PathBuf;
@@ -9,6 +10,7 @@ fn sandbox_has_expected_findings() {
         PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../examples/sandbox-express-mongo");
     let options = AuditOptions {
         severities: Severity::parse_list("critical,high,medium,low,info"),
+        profile: AuditProfile::Default,
     };
     let report = audit_path(&root, &options).expect("audit");
     assert!(report.summary.critical >= 1, "expected SECRET-001 on .env");

@@ -11,6 +11,7 @@ use std::path::PathBuf;
 use keywrapr_audit::report::Severity;
 use keywrapr_audit::rules::catalog;
 use keywrapr_audit::sarif;
+use keywrapr_audit::profile::AuditProfile;
 use keywrapr_audit::{audit_path, AuditOptions};
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
@@ -69,6 +70,7 @@ impl KeywraprMcp {
         let path = PathBuf::from(&p.path);
         let options = AuditOptions {
             severities: Severity::parse_list(&p.severity),
+            profile: AuditProfile::Default,
         };
         let report = audit_path(&path, &options).map_err(|e| e.to_string())?;
         match p.format.to_lowercase().as_str() {

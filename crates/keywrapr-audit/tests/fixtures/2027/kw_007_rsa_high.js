@@ -1,0 +1,1 @@
+const jwk = { alg: "RS256", n: "x" };

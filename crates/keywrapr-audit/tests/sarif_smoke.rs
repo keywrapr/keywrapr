@@ -1,4 +1,5 @@
 use keywrapr_audit::audit_path;
+use keywrapr_audit::profile::AuditProfile;
 use keywrapr_audit::report::Severity;
 use keywrapr_audit::sarif;
 use keywrapr_audit::AuditOptions;
@@ -12,6 +13,7 @@ fn sarif_output_is_valid_json_with_runs() {
         &root,
         &AuditOptions {
             severities: Severity::parse_list("critical,high"),
+            profile: AuditProfile::Default,
         },
     )
     .expect("audit");

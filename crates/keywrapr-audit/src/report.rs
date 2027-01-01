@@ -76,12 +76,21 @@ pub struct AuditReport {
     pub report_version: String,
     pub scanned_at: String,
     pub root: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub profile: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rules_evaluated: Option<Vec<String>>,
     pub summary: Summary,
     pub findings: Vec<Finding>,
 }
 
 impl AuditReport {
-    pub fn new(root: PathBuf, findings: Vec<Finding>) -> Self {
+    pub fn new(
+        root: PathBuf,
+        findings: Vec<Finding>,
+        profile: Option<String>,
+        rules_evaluated: Option<Vec<String>>,
+    ) -> Self {
         let mut summary = Summary {
             critical: 0,
             high: 0,
@@ -104,6 +113,8 @@ impl AuditReport {
             report_version: REPORT_VERSION.to_string(),
             scanned_at: Utc::now().to_rfc3339(),
             root: root.display().to_string(),
+            profile,
+            rules_evaluated,
             summary,
             findings,
         }

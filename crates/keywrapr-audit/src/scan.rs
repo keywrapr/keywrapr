@@ -1,5 +1,7 @@
+use crate::profile::AuditProfile;
 use crate::report::Finding;
 use crate::rules;
+use crate::AuditOptions;
 use std::fs;
 use std::path::{Path, PathBuf};
 use walkdir::WalkDir;
@@ -9,7 +11,11 @@ const SCAN_EXTENSIONS: &[&str] = &[
 ];
 const MAX_SCAN_BYTES: u64 = 1_048_576;
 
-pub fn scan_tree(root: &Path, findings: &mut Vec<Finding>) -> Result<(), String> {
+pub fn scan_tree(
+    root: &Path,
+    options: &AuditOptions,
+    findings: &mut Vec<Finding>,
+) -> Result<(), String> {
     for entry in WalkDir::new(root)
         .follow_links(false)
         .into_iter()
@@ -26,7 +32,7 @@ pub fn scan_tree(root: &Path, findings: &mut Vec<Finding>) -> Result<(), String>
         if !is_scannable(path) {
             continue;
         }
-        scan_file(root, path, findings)?;
+        scan_file(root, path, options.profile, findings)?;
     }
     Ok(())
 }
@@ -58,7 +64,12 @@ fn is_scannable(path: &Path) -> bool {
         .unwrap_or(false)
 }
 
-fn scan_file(root: &Path, path: &Path, findings: &mut Vec<Finding>) -> Result<(), String> {
+fn scan_file(
+    root: &Path,
+    path: &Path,
+    profile: AuditProfile,
+    findings: &mut Vec<Finding>,
+) -> Result<(), String> {
     if path
         .file_name()
         .and_then(|n| n.to_str())
@@ -88,14 +99,14 @@ fn scan_file(root: &Path, path: &Path, findings: &mut Vec<Finding>) -> Result<()
     }
 
     let content = fs::read_to_string(path).map_err(|e| format!("read {}: {e}", path.display()))?;
-    rules::scan_source(&rel, &content, findings);
+    rules::scan_source(&rel, &content, profile, findings);
     Ok(())
 }
 
 /// Helper for integration tests and fixtures.
 #[doc(hidden)]
-pub fn scan_source_for_test(rel: PathBuf, content: &str) -> Vec<Finding> {
+pub fn scan_source_for_test(rel: PathBuf, content: &str, profile: AuditProfile) -> Vec<Finding> {
     let mut findings = Vec::new();
-    rules::scan_source(&rel, content, &mut findings);
+    rules::scan_source(&rel, content, profile, &mut findings);
     findings
 }

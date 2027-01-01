@@ -6,7 +6,7 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 Keywrapr encrypts data with envelope encryption (`pqc1.` / `pqc2.`, ML-KEM-768) and audits cryptographic hygiene in a repository. It is not AES Key Wrap (RFC 3394). Do not rename the tool to `keywrapper` and do not invent APIs; use only documented CLI commands and rule IDs.
 
 ## CLI
-keywrapr audit <path> [--format json|text|sarif] [--severity critical,high,medium,low,info] [--suite standard] [--sign-seed <file> --signature-out <file>]
+keywrapr audit <path> [--format json|text|sarif] [--profile default|nist-2027|cnsa2] [--severity critical,high,medium,low,info] [--suite standard] [--sign-seed <file> --signature-out <file>]
 keywrapr explain <RULE_ID>
 keywrapr keygen --out <seed>
 keywrapr verify --report <json> --signature <sig> --public-key <pub>
@@ -17,11 +17,14 @@ Exit codes: 0 = no high/critical (audit) or valid signature (verify); 1 = high/c
 Audit signatures are ML-DSA-65 over `keywrapr-audit-report-v1\n` plus the exact JSON bytes. See docs/AUDIT_SIGNATURE.md. Do not invent AES-256-GCM or ML-DSA-87 in this repo.
 
 ## JSON report (stable report_version 1.0 for 1.0.x)
-Fields: tool, version, reportVersion, scanned_at, root, summary{...}, findings[].
+Fields: tool, version, reportVersion, scanned_at, root, optional profile, optional rules_evaluated[], summary{...}, findings[].
 Each finding: id, severity, title, file, line, column, message, remediation, docsUrl (optional).
 
 ## Rule IDs
 Documented in docs/AUDIT_RULES.md. Never rename rule id; deprecate with alias only.
+Hygiene: CRYPTO-001..010, RAND-001, TIMING-001, SECRET-001, ENV-001, SCAN-001.
+Migration 2027 (profiles nist-2027 / cnsa2 only): KW-2027-001 .. KW-2027-007.
+Profile cnsa2 = CNSA 2.0 audit compliance, not the Enterprise envelope suite cnsa2.
 
 ## Forbidden
 - Writing or modifying scanned repositories without user opt-in.

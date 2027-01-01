@@ -1,4 +1,7 @@
 pub mod catalog;
+pub mod nist2027;
+
+use crate::profile::AuditProfile;
 
 use crate::report::{Finding, Severity};
 use regex::Regex;
@@ -79,7 +82,12 @@ pub fn secret_env_committed(path: &Path, findings: &mut Vec<Finding>) {
     });
 }
 
-pub fn scan_source(rel: &Path, content: &str, findings: &mut Vec<Finding>) {
+pub fn scan_source(
+    rel: &Path,
+    content: &str,
+    profile: AuditProfile,
+    findings: &mut Vec<Finding>,
+) {
     for (i, line) in content.lines().enumerate() {
         let line_no = (i + 1) as u32;
         let trimmed = line.trim();
@@ -94,6 +102,9 @@ pub fn scan_source(rel: &Path, content: &str, findings: &mut Vec<Finding>) {
         check_static_salt(rel, line, line_no, findings);
         check_timing_eq(rel, line, line_no, findings);
         check_dev_secret(rel, line, line_no, findings);
+    }
+    if profile.runs_nist2027_rules() {
+        nist2027::scan_nist2027(rel, content, findings);
     }
 }
 
@@ -185,7 +196,7 @@ fn check_rsa(rel: &Path, line: &str, line_no: u32, findings: &mut Vec<Finding>) 
             line_no,
             "Usage RSA détecté ; planifier migration et hybride PQC si données longue durée."
                 .to_string(),
-            "Préférer Ed25519/X25519 ; hybride ML-KEM pour échange de clés.".to_string(),
+            "Préférer ECDH P-384 ou hybride ML-KEM ; cible post-2027 : pas Ed25519/X25519 seuls — voir keywrapr explain CRYPTO-003.".to_string(),
         );
     }
 }

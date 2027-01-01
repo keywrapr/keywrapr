@@ -1,0 +1,1 @@
+const key = "ssh-ed25519 AAAA";

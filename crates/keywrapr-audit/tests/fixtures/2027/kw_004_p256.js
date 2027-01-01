@@ -1,0 +1,1 @@
+const opts = { namedCurve: "prime256v1" };

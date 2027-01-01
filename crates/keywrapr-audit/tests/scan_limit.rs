@@ -1,4 +1,6 @@
+use keywrapr_audit::profile::AuditProfile;
 use keywrapr_audit::scan::scan_tree;
+use keywrapr_audit::AuditOptions;
 use std::fs::File;
 use std::io::Write;
 use tempfile::TempDir;
@@ -11,6 +13,10 @@ fn oversized_source_is_skipped() {
     file.write_all(&[b'x'; 64]).expect("head");
     file.set_len(1_048_577).expect("len");
     let mut findings = Vec::new();
-    scan_tree(dir.path(), &mut findings).expect("scan");
+    let options = AuditOptions {
+        severities: keywrapr_audit::report::Severity::parse_list("info"),
+        profile: AuditProfile::Default,
+    };
+    scan_tree(dir.path(), &options, &mut findings).expect("scan");
     assert!(findings.iter().any(|finding| finding.id == "SCAN-001"));
 }

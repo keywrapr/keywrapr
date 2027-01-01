@@ -4,6 +4,7 @@ use crate::report::Severity;
 use crate::rules::catalog;
 use crate::sarif;
 use crate::sign_cmd;
+use crate::profile::AuditProfile;
 use crate::{audit_path, AuditOptions};
 use clap::{Parser, Subcommand};
 use std::path::PathBuf;
@@ -30,6 +31,9 @@ enum Commands {
             help = "Comma-separated severities to include"
         )]
         severity: String,
+        /// Profil d'audit : default (hygiène), nist-2027, cnsa2 (audit CNSA 2.0, pas la suite Enterprise).
+        #[arg(long, default_value = "default")]
+        profile: String,
         /// Suite ouverte. `aes256gcm` et `cnsa2` sont refusées dans ce dépôt.
         #[arg(long, default_value = "standard")]
         suite: String,
@@ -76,6 +80,7 @@ pub fn run() -> ! {
             path,
             format,
             severity,
+            profile,
             suite,
             sign_seed,
             signature_out,
@@ -92,8 +97,16 @@ pub fn run() -> ! {
                 eprintln!("--sign-seed requires --format json");
                 process::exit(2);
             }
+            let audit_profile = match AuditProfile::parse(&profile) {
+                Ok(p) => p,
+                Err(e) => {
+                    eprintln!("{e}");
+                    process::exit(2);
+                }
+            };
             let options = AuditOptions {
                 severities: Severity::parse_list(&severity),
+                profile: audit_profile,
             };
             match audit_path(&path, &options) {
                 Ok(report) => {
@@ -142,12 +155,7 @@ pub fn run() -> ! {
         }
         Commands::Explain { rule_id } => match catalog::explain(&rule_id) {
             Some(doc) => {
-                println!("{} — {}", doc.id, doc.title);
-                println!("Severity: {}", doc.severity);
-                println!();
-                println!("{}", doc.description);
-                println!();
-                println!("Remediation: {}", doc.remediation);
+                print!("{}", catalog::format_explain(doc));
             }
             None => {
                 eprintln!("Unknown rule: {rule_id}. See docs/AUDIT_RULES.md");

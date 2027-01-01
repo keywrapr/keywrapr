@@ -13,6 +13,15 @@
     "findings"
   ],
   "properties": {
+    "profile": {
+      "type": "string",
+      "description": "Audit profile: default, nist-2027, or cnsa2"
+    },
+    "rules_evaluated": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Rule IDs considered for this scan"
+    },
     "tool": { "const": "keywrapr-audit" },
     "version": { "type": "string" },
     "report_version": { "const": "1.0" },
@@ -44,7 +53,10 @@
           "remediation"
         ],
         "properties": {
-          "id": { "type": "string", "pattern": "^[A-Z]+-[0-9]{3}$" },
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]*-[0-9]{3}(-[0-9]{3})?$"
+          },
           "severity": {
             "enum": ["critical", "high", "medium", "low", "info"]
           },
