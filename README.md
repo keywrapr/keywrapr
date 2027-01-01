@@ -8,11 +8,18 @@ Outil open source : CLI **`keywrapr audit`**, noyau **`keywrapr-core`**, binding
 
 **MIT OR Apache-2.0** — au choix. Voir [LICENSE-MIT](LICENSE-MIT) et [LICENSE-APACHE-2.0](LICENSE-APACHE-2.0). Pour contribuer : [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Quickstart (audit)
+## Quickstart
+
+### Installation (crates.io)
 
 ```bash
-cargo install keywrapr
-# ou : cargo install keywrapr-audit  (même binaire `keywrapr`)
+cargo install keywrapr-audit   # fournit la CLI `keywrapr`
+cargo install keywrapr-mcp     # serveur MCP
+```
+
+### Audit CLI
+
+```bash
 keywrapr audit ./examples/sandbox-express-mongo --format json
 keywrapr audit ./examples/sandbox-express-mongo --format sarif
 keywrapr explain CRYPTO-001
