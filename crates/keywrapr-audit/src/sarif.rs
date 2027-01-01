@@ -1,5 +1,7 @@
 use crate::report::{AuditReport, Finding, Severity};
+use crate::rules::catalog;
 use serde::Serialize;
+use serde_json::{json, Value};
 
 #[derive(Serialize)]
 struct SarifLog {
@@ -29,15 +31,28 @@ struct SarifDriver {
 }
 
 #[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
 struct SarifRule {
     id: String,
     name: String,
     short_description: SarifText,
     full_description: SarifText,
     default_configuration: SarifDefaultConfig,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    help: Option<SarifHelp>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    properties: Option<Value>,
 }
 
 #[derive(Serialize)]
+struct SarifHelp {
+    text: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    markdown: Option<String>,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
 struct SarifDefaultConfig {
     level: &'static str,
 }
@@ -48,19 +63,24 @@ struct SarifText {
 }
 
 #[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
 struct SarifResult {
     rule_id: String,
     level: &'static str,
     message: SarifText,
     locations: Vec<SarifLocation>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    properties: Option<Value>,
 }
 
 #[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
 struct SarifLocation {
     physical_location: SarifPhysicalLocation,
 }
 
 #[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
 struct SarifPhysicalLocation {
     artifact_location: SarifArtifactLocation,
     region: SarifRegion,
@@ -85,6 +105,48 @@ fn severity_level(s: Severity) -> &'static str {
     }
 }
 
+fn rule_properties(rule_id: &str) -> Option<Value> {
+    let doc = catalog::explain(rule_id)?;
+    let mut map = serde_json::Map::new();
+    if let Some(deadline) = doc.deadline {
+        map.insert("deadline".to_string(), json!(deadline));
+    }
+    if let Some(migration) = doc.migration {
+        map.insert("migration".to_string(), json!(migration));
+    }
+    if map.is_empty() {
+        None
+    } else {
+        Some(Value::Object(map))
+    }
+}
+
+fn rule_help(rule_id: &str, remediation: &str) -> Option<SarifHelp> {
+    let doc = catalog::explain(rule_id)?;
+    let mut text = format!("{}\n\nRemediation: {remediation}", doc.description);
+    if let Some(deadline) = doc.deadline {
+        text.push_str(&format!("\nDeadline: {deadline}"));
+    }
+    if let Some(migration) = doc.migration {
+        text.push_str(&format!("\nMigration: {migration}"));
+    }
+    let markdown = if rule_id.starts_with("KW-2027") {
+        Some(format!(
+            "**{id}** — {title}\n\n{desc}\n\n**Remediation:** {rem}",
+            id = doc.id,
+            title = doc.title,
+            desc = doc.description,
+            rem = doc.remediation
+        ))
+    } else {
+        None
+    };
+    Some(SarifHelp {
+        text,
+        markdown,
+    })
+}
+
 fn unique_rules(findings: &[Finding]) -> Vec<SarifRule> {
     let mut rules = Vec::new();
     for f in findings {
@@ -103,6 +165,8 @@ fn unique_rules(findings: &[Finding]) -> Vec<SarifRule> {
             default_configuration: SarifDefaultConfig {
                 level: severity_level(f.severity),
             },
+            help: rule_help(&f.id, &f.remediation),
+            properties: rule_properties(&f.id),
         });
     }
     rules
@@ -130,6 +194,7 @@ pub fn report_to_sarif(report: &AuditReport) -> Result<String, serde_json::Error
                     },
                 },
             }],
+            properties: rule_properties(&f.id),
         })
         .collect();
 
@@ -141,7 +206,7 @@ pub fn report_to_sarif(report: &AuditReport) -> Result<String, serde_json::Error
                 driver: SarifDriver {
                     name: "keywrapr-audit",
                     version: report.version.clone(),
-                    information_uri: "https://github.com/",
+                    information_uri: "https://github.com/keywrapr/keywrapr",
                     rules,
                 },
             },

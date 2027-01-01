@@ -5,6 +5,7 @@ use crate::rules::catalog;
 use crate::sarif;
 use crate::sign_cmd;
 use crate::profile::AuditProfile;
+use crate::fix::{fix_path, FixOptions, FixOutputFormat};
 use crate::{audit_path, AuditOptions};
 use clap::{Parser, Subcommand};
 use std::path::PathBuf;
@@ -44,6 +45,17 @@ enum Commands {
         #[arg(long)]
         signature_out: Option<PathBuf>,
     },
+    /// Remédiation 2027 (dry-run par défaut ; --apply = Niveau A uniquement)
+    Fix {
+        path: PathBuf,
+        #[arg(long, default_value = "nist-2027")]
+        profile: String,
+        /// Applique uniquement les patchs déterministes (Niveau A).
+        #[arg(long)]
+        apply: bool,
+        #[arg(long, default_value = "text")]
+        format: FixFormat,
+    },
     /// Print documentation for a rule ID (e.g. CRYPTO-001)
     Explain { rule_id: String },
     /// Génère une seed de signature et la clé publique `.pub`.
@@ -63,6 +75,23 @@ enum Commands {
     },
     /// Liste les suites. Seule `standard` est livrée ici.
     Suites,
+}
+
+#[derive(Clone, clap::ValueEnum)]
+enum FixFormat {
+    Text,
+    Patch,
+    Json,
+}
+
+impl From<FixFormat> for FixOutputFormat {
+    fn from(v: FixFormat) -> Self {
+        match v {
+            FixFormat::Text => FixOutputFormat::Text,
+            FixFormat::Patch => FixOutputFormat::Patch,
+            FixFormat::Json => FixOutputFormat::Json,
+        }
+    }
 }
 
 #[derive(Clone, clap::ValueEnum)]
@@ -147,6 +176,31 @@ pub fn run() -> ! {
                     }
                     process::exit(code);
                 }
+                Err(e) => {
+                    eprintln!("{e}");
+                    process::exit(2);
+                }
+            }
+        }
+        Commands::Fix {
+            path,
+            profile,
+            apply,
+            format,
+        } => {
+            let audit_profile = match AuditProfile::parse(&profile) {
+                Ok(p) => p,
+                Err(e) => {
+                    eprintln!("{e}");
+                    process::exit(2);
+                }
+            };
+            let options = FixOptions {
+                profile: audit_profile,
+                apply,
+            };
+            match fix_path(&path, &options, format.into()) {
+                Ok(plan) => process::exit(plan.audit_exit_code),
                 Err(e) => {
                     eprintln!("{e}");
                     process::exit(2);

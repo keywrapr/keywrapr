@@ -7,6 +7,7 @@ Keywrapr encrypts data with envelope encryption (`pqc1.` / `pqc2.`, ML-KEM-768) 
 
 ## CLI
 keywrapr audit <path> [--format json|text|sarif] [--profile default|nist-2027|cnsa2] [--severity critical,high,medium,low,info] [--suite standard] [--sign-seed <file> --signature-out <file>]
+keywrapr fix <path> [--profile default|nist-2027|cnsa2] [--format text|patch|json] [--apply]
 keywrapr explain <RULE_ID>
 keywrapr keygen --out <seed>
 keywrapr verify --report <json> --signature <sig> --public-key <pub>
@@ -26,8 +27,10 @@ Hygiene: CRYPTO-001..010, RAND-001, TIMING-001, SECRET-001, ENV-001, SCAN-001.
 Migration 2027 (profiles nist-2027 / cnsa2 only): KW-2027-001 .. KW-2027-007.
 Profile cnsa2 = CNSA 2.0 audit compliance, not the Enterprise envelope suite cnsa2.
 
+`keywrapr fix` is dry-run by default (no disk writes). Niveau A deterministic patches apply only with explicit `--apply`. Niveau B outputs snippets only (never auto-applied).
+
 ## Forbidden
-- Writing or modifying scanned repositories without user opt-in.
+- Writing or modifying scanned repositories without user opt-in (`keywrapr fix --apply` for Niveau A only).
 - Suggesting custom crypto algorithms or ECB/CBC-without-MAC for secrets.
 - Logging contents of .env files; report presence only.
 

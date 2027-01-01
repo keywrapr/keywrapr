@@ -1,4 +1,5 @@
 pub mod cli;
+pub mod fix;
 pub mod profile;
 pub mod report;
 pub mod rules;
