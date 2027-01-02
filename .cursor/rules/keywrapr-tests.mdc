@@ -1,0 +1,20 @@
+---
+description: Keywrapr — tests avant conclusion de chantier
+alwaysApply: true
+---
+
+# Tests (Keywrapr)
+
+```bash
+cargo test --workspace
+cargo clippy --workspace -- -D warnings
+```
+
+| Zone | Où |
+|------|-----|
+| Règle audit | `tests/fixtures/*` + finding attendu |
+| JSON report | test intégration CLI |
+
+Nouvelle règle → fixture + `AUDIT_RULES.md` même tour.
+
+Interdit : ignorer `cargo test` / clippy pour livrer.

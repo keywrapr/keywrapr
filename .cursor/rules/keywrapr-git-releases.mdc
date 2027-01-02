@@ -1,0 +1,44 @@
+---
+description: Règles Git, commits, push et releases npm/OIDC pour Keywrapr
+alwaysApply: true
+---
+
+# Règles Git, Push & Releases — Keywrapr
+
+## 1. Zéro binaire compilé et zéro secret
+
+- Ne jamais ajouter (`git add`) ni commiter de binaires natifs (`*.node`), de dossiers d’artefacts CI (`artifacts/`, `artifact-staging/`), de `crates/keywrapr-node/npm/` après `napi artifacts`, de `target/`, `node_modules/`, de fichiers `.env*` ni de `.npmrc` contenant un token.
+- **Exception volontaire** : `crates/keywrapr-node/index.js` et `index.d.ts` sont générés par `@napi-rs/cli` mais **versionnés** (inclus dans le tarball npm) — ne pas les confondre avec les `.node`.
+- Avant tout commit ou push : `git status` — aucun `.node` ni layout `npm/<triplet>/` issu d’un build local ne doit apparaître comme suivi.
+- Ne jamais introduire de `NPM_TOKEN` ou `NODE_AUTH_TOKEN` dans les workflows GitHub Actions : publication npm = **OIDC Trusted Publishing** (`permissions.id-token: write` sur le job `publish`).
+
+## 2. Branches et protection de `main`
+
+- Ne jamais exécuter `git push --force` (ni `--force-with-lease`) sur `main`.
+- Privilégier branches courtes (`feat/…`, `fix/…`, `ci/…`, `docs/…`) et PR avec CI au vert.
+- Correctifs CI urgents **scope minimal** (ex. seul `.github/workflows/`) : push direct sur `main` toléré si atomique et message `ci(…):`.
+
+## 3. Commits propres
+
+- **Conventional Commits** avec scope : `feat(core): …`, `fix(node): …`, `ci(node): …`, `docs: …`, `chore: …`.
+- Commits atomiques (un sujet par commit).
+- Ne jamais ajouter de trailer `Co-authored-by:` ni `Made-with:` (voir aussi workspace `git-no-co-authored`).
+
+## 4. Releases, tags Rust vs npm
+
+| Canal | Tag / déclencheur | Workflow |
+|--------|-------------------|----------|
+| **Rust / crates.io** | `vX.Y.Z` (ex. `v1.2.0`) | release Git / `cargo publish` selon procédure mainteneur |
+| **npm `@keywrapr/shield`** | **`shield-vX.Y.Z`** ou `workflow_dispatch` | `.github/workflows/npm-publish.yml` (`npm-publish-shield`) |
+
+- Ne **pas** déclencher la publication npm sur un simple `push` sur `main` (le workflow n’écoute que `shield-v*` et manuel).
+- Avant tag `shield-vX.Y.Z` ou `vX.Y.Z` : version **strictement alignée** entre `Cargo.toml` (workspace) et `crates/keywrapr-node/package.json` (+ `optionalDependencies` @ même semver).
+- **npmjs.com** : Trusted Publisher (GitHub Actions → `keywrapr/keywrapr`, workflow `npm-publish-shield`) sur `@keywrapr/shield` **et** chaque paquet plateforme `@keywrapr/shield-*`.
+- Publication locale exceptionnelle : `npm publish --access public --ignore-scripts` sur le métapaquet pour ne pas exécuter `prepublishOnly` (build + `napi pre-publish` interactif).
+
+## 5. Vérifications avant `git push`
+
+- `git status` et `git diff --stat`.
+- Rust touché : `cargo test --workspace` ; si pertinent `cargo clippy --workspace -- -D warnings`.
+- Node touché (`keywrapr-node`) : `cd crates/keywrapr-node && npm test`.
+- Détail tests : `keywrapr-tests.mdc` · qualité : `keywrapr-quality-ritual.mdc`.
