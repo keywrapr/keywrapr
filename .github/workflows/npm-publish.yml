@@ -66,13 +66,14 @@ jobs:
     env:
       KEYWRAPR_ARTIFACTS_DIR: ${{ github.workspace }}/artifacts
       KEYWRAPR_ARTIFACT_STAGING_DIR: ${{ github.workspace }}/artifact-staging
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          registry-url: https://registry.npmjs.org
+          registry-url: "https://registry.npmjs.org"
 
       - uses: actions/download-artifact@v4
         with:
@@ -96,6 +97,8 @@ jobs:
 
       - name: Prepare prepublish manifest
         working-directory: crates/keywrapr-node
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npx napi pre-publish -p npm --no-gh-release
 
       - name: Publish platform packages
