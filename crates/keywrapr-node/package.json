@@ -1,6 +1,6 @@
 {
   "name": "@keywrapr/shield",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Keywrapr envelopes pqc1./pqc2. (standard: ML-KEM-768 + XChaCha20-Poly1305) for Node.js — NAPI + shield.mjs",
   "license": "MIT OR Apache-2.0",
   "repository": {
@@ -8,6 +8,14 @@
     "url": "https://github.com/keywrapr/keywrapr.git",
     "directory": "crates/keywrapr-node"
   },
+  "keywords": [
+    "keywrapr",
+    "post-quantum",
+    "ml-kem",
+    "envelope-encryption",
+    "napi-rs",
+    "pqc2"
+  ],
   "main": "./shield.mjs",
   "exports": {
     ".": "./shield.mjs",
@@ -28,7 +36,7 @@
     "build:debug": "napi build --platform",
     "test": "node test/shield_smoke.mjs",
     "pretest": "npm run build:debug",
-    "prepublishOnly": "napi prepublish -p keywrapr-node --target npm --skip-gh-release"
+    "prepublishOnly": "napi build --platform --release && napi create-npm-dirs --npm-dir npm && napi pre-publish -p npm"
   },
   "publishConfig": {
     "access": "public",
@@ -41,6 +49,14 @@
     "@napi-rs/cli": "^3.0.0"
   },
   "napi": {
-    "binaryName": "keywrapr-node"
+    "binaryName": "keywrapr-node",
+    "packageName": "@keywrapr/shield",
+    "targets": [
+      "x86_64-unknown-linux-gnu",
+      "aarch64-unknown-linux-gnu",
+      "x86_64-apple-darwin",
+      "aarch64-apple-darwin",
+      "x86_64-pc-windows-msvc"
+    ]
   }
 }

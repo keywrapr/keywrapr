@@ -24,33 +24,47 @@ Génère / met à jour les entrées `optionalDependencies` et les paquets satell
 
 ```bash
 cd crates/keywrapr-node
-npx napi prepublish -p keywrapr-node --target npm --skip-gh-release
+npm run build
+npx napi create-npm-dirs --npm-dir npm
+# Copier les .node de chaque OS dans npm/<triplet>/ (ou `napi artifacts` après matrix CI)
+npx napi pre-publish -p npm
 ```
+
+(`prepublishOnly` dans `package.json` enchaîne build release + `napi pre-publish`.)
 
 > Sans matrix CI : répéter le build sur **win32-x64**, **linux-x64-gnu**, **darwin-arm64** (minimum), copier les `.node` dans le layout attendu par `napi prepublish`, puis relancer la commande avant publish.
 
 ## 3. Publier
 
+Après `pre-publish`, `package.json` contient les `optionalDependencies` vers `@keywrapr/shield-<triplet>`. Publier **d’abord** chaque paquet dans `npm/*/` (ou laisser la CI le faire), puis le métapaquet :
+
 ```bash
-# Scope public obligatoire la première fois
 npm publish --access public
 ```
+
+> `prepublishOnly` échoue si un triplet listé dans `napi.targets` n’a pas son `.node` dans `npm/<triplet>/` — utiliser la matrix **`.github/workflows/npm-publish.yml`** pour les 5 plateformes.
 
 Version : alignée sur `package.json` (semver lockstep avec Rust `1.x`).
 
 ## 4. Consommateur
 
 ```json
-"@keywrapr/shield": "^1.1.0"
+"@keywrapr/shield": "^1.2.0"
 ```
 
 ```javascript
 import { seal, sealPqc2, unsealAuto } from "@keywrapr/shield/shield.mjs";
 ```
 
-## GitHub Actions (optionnel)
+## GitHub Actions
 
-Voir [NAPI-RS CI template](https://napi.rs/docs/deep-dive/release) — **non activé** dans ce dépôt sans accord mainteneur. Tu peux copier un workflow `napi-rs` plus tard pour builds matriciels automatiques.
+Workflow **`.github/workflows/npm-publish.yml`** :
+
+- **Manuel** : Actions → *npm-publish-shield* → `workflow_dispatch` (champ `version` pour contrôle humain ; la version publiée est celle de `package.json` sur le ref checkout).
+- **Tag** : pousser `shield-v1.2.0` (ou `shield-v*`) déclenche build matrix + `npm publish`.
+- Secret : **`NPM_TOKEN`** (token Automation npm, droits publish sur `@keywrapr`).
+
+Alternative locale (une seule plateforme) : sections 1–3 ci-dessus.
 
 ## Dépannage
 

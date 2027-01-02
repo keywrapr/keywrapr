@@ -1,0 +1,114 @@
+# Publication @keywrapr/shield — prebuilds multi-OS (NAPI-RS).
+# Secret requis : NPM_TOKEN (Automation token, scope @keywrapr).
+name: npm-publish-shield
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version semver à publier (ex. 1.2.0)"
+        required: true
+        type: string
+  push:
+    tags:
+      - "shield-v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        settings:
+          - host: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+          - host: ubuntu-latest
+            target: aarch64-unknown-linux-gnu
+          - host: macos-latest
+            target: x86_64-apple-darwin
+          - host: macos-latest
+            target: aarch64-apple-darwin
+          - host: windows-latest
+            target: x86_64-pc-windows-msvc
+    runs-on: ${{ matrix.settings.host }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.settings.target }}
+
+      - name: Install aarch64 cross toolchain (Linux)
+        if: matrix.settings.target == 'aarch64-unknown-linux-gnu'
+        run: sudo apt-get update && sudo apt-get install -y gcc-aarch64-linux-gnu
+
+      - name: Install napi-rs CLI
+        run: npm install -g @napi-rs/cli
+
+      - name: Build native module
+        working-directory: crates/keywrapr-node
+        env:
+          CC_aarch64_unknown_linux_gnu: aarch64-linux-gnu-gcc
+          CXX_aarch64_unknown_linux_gnu: aarch64-linux-gnu-g++
+        run: |
+          npm install
+          npm run sync:llms
+          napi build --platform --release --target ${{ matrix.settings.target }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bindings-${{ matrix.settings.target }}
+          path: crates/keywrapr-node/*.node
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/shield-v')
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: https://registry.npmjs.org
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Stage per-platform artifacts (NAPI-RS)
+        working-directory: crates/keywrapr-node
+        run: |
+          npm install
+          npm run sync:llms
+          mkdir -p ../artifact-staging
+          find ../artifacts -name '*.node' -exec cp {} ../artifact-staging/ \;
+          ls -la ../artifact-staging
+          npx napi create-npm-dirs --npm-dir npm
+          npx napi artifacts --output-dir ../artifact-staging --npm-dir npm
+
+      - name: Prepare prepublish manifest
+        working-directory: crates/keywrapr-node
+        run: npx napi pre-publish -p npm
+
+      - name: Publish platform packages
+        working-directory: crates/keywrapr-node
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          for pkg in npm/*/; do
+            echo "Publishing ${pkg}..."
+            (cd "$pkg" && npm publish --access public --ignore-scripts)
+          done
+
+      - name: Publish @keywrapr/shield
+        working-directory: crates/keywrapr-node
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public --ignore-scripts

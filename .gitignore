@@ -17,6 +17,7 @@ node_modules/
 dist/
 # Addon NAPI (build local / publish npm)
 *.node
+crates/keywrapr-node/npm/
 
 .idea/
 *.swp
