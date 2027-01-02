@@ -1,11 +1,11 @@
 {
   "name": "@keywrapr/shield",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Keywrapr envelopes pqc1./pqc2. (standard: ML-KEM-768 + XChaCha20-Poly1305) for Node.js — NAPI + shield.mjs",
   "license": "MIT OR Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/keywrapr/keywrapr.git",
+    "url": "git+https://github.com/keywrapr/keywrapr.git",
     "directory": "crates/keywrapr-node"
   },
   "keywords": [
@@ -46,11 +46,11 @@
     "node": ">=18"
   },
   "optionalDependencies": {
-    "@keywrapr/shield-darwin-arm64": "1.2.0",
-    "@keywrapr/shield-darwin-x64": "1.2.0",
-    "@keywrapr/shield-linux-arm64-gnu": "1.2.0",
-    "@keywrapr/shield-linux-x64-gnu": "1.2.0",
-    "@keywrapr/shield-win32-x64-msvc": "1.2.0"
+    "@keywrapr/shield-darwin-arm64": "1.2.1",
+    "@keywrapr/shield-darwin-x64": "1.2.1",
+    "@keywrapr/shield-linux-arm64-gnu": "1.2.1",
+    "@keywrapr/shield-linux-x64-gnu": "1.2.1",
+    "@keywrapr/shield-win32-x64-msvc": "1.2.1"
   },
   "devDependencies": {
     "@napi-rs/cli": "^3.0.0"
