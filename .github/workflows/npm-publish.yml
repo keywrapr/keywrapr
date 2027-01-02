@@ -96,7 +96,7 @@ jobs:
 
       - name: Prepare prepublish manifest
         working-directory: crates/keywrapr-node
-        run: npx napi pre-publish -p npm
+        run: npx napi pre-publish -p npm --no-gh-release
 
       - name: Publish platform packages
         working-directory: crates/keywrapr-node
