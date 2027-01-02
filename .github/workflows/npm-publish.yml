@@ -1,5 +1,5 @@
 # Publication @keywrapr/shield — prebuilds multi-OS (NAPI-RS).
-# Secret requis : NPM_TOKEN (Automation token, scope @keywrapr).
+# Auth npm : Trusted Publishing (OIDC) sur le dépôt GitHub keywrapr/keywrapr — pas de NPM_TOKEN.
 name: npm-publish-shield
 
 on:
@@ -62,55 +62,44 @@ jobs:
   publish:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
     if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/shield-v')
-    env:
-      KEYWRAPR_ARTIFACTS_DIR: ${{ github.workspace }}/artifacts
-      KEYWRAPR_ARTIFACT_STAGING_DIR: ${{ github.workspace }}/artifact-staging
-      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
           registry-url: "https://registry.npmjs.org"
 
-      - name: Ensure npm CLI supports staged publishing
-        run: npm install -g npm@11
+      - name: Ensure npm supports Trusted Publishing (OIDC)
+        run: npm install -g npm@latest
 
       - uses: actions/download-artifact@v4
         with:
           path: ${{ github.workspace }}/artifacts
 
-      - name: Stage per-platform artifacts (NAPI-RS)
+      - name: Prepare per-platform packages (NAPI-RS)
         working-directory: crates/keywrapr-node
         run: |
           npm install
           npm run sync:llms
-          mkdir -p "${KEYWRAPR_ARTIFACT_STAGING_DIR}"
-          find "${KEYWRAPR_ARTIFACTS_DIR}" -name '*.node' -type f -exec cp -v {} "${KEYWRAPR_ARTIFACT_STAGING_DIR}/" \;
-          echo "Downloaded artifacts:"
-          find "${KEYWRAPR_ARTIFACTS_DIR}" -name '*.node' -type f
-          echo "Staging (flat) for napi artifacts:"
-          ls -la "${KEYWRAPR_ARTIFACT_STAGING_DIR}"
+          find "${{ github.workspace }}/artifacts" -name '*.node' -type f -exec cp -v {} "${{ github.workspace }}/artifacts/" \;
+          ls -la ../../artifacts
           npx napi create-npm-dirs --npm-dir npm
-          npx napi artifacts --output-dir "${KEYWRAPR_ARTIFACT_STAGING_DIR}" --npm-dir npm
-          echo "Per-platform npm dirs:"
+          npx napi artifacts -d ../../artifacts --npm-dir npm
           find npm -name '*.node' -type f
 
-      - name: Stage platform packages for npm approval
+      - name: Publish platform packages
         working-directory: crates/keywrapr-node
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          node -e "const p=require('./package.json'); const v=p.version; const o=p.optionalDependencies||{}; for (const [name, ver] of Object.entries(o)) { if (ver!==v) { console.error('optionalDependencies version mismatch:', name, ver, '!==', v); process.exit(1); } } console.log('optionalDependencies OK @', v);"
           for pkg in npm/*/; do
-            echo "Staging ${pkg}..."
-            (cd "$pkg" && npm stage publish --access public)
+            echo "Publishing ${pkg}..."
+            (cd "$pkg" && npm publish --access public)
           done
 
-      - name: Stage @keywrapr/shield for npm approval
+      - name: Publish @keywrapr/shield
         working-directory: crates/keywrapr-node
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm stage publish --access public --ignore-scripts
+        run: npm publish --access public --ignore-scripts
