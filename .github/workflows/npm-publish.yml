@@ -63,6 +63,9 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/shield-v')
+    env:
+      KEYWRAPR_ARTIFACTS_DIR: ${{ github.workspace }}/artifacts
+      KEYWRAPR_ARTIFACT_STAGING_DIR: ${{ github.workspace }}/artifact-staging
     steps:
       - uses: actions/checkout@v4
 
@@ -73,18 +76,23 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          path: artifacts
+          path: ${{ github.workspace }}/artifacts
 
       - name: Stage per-platform artifacts (NAPI-RS)
         working-directory: crates/keywrapr-node
         run: |
           npm install
           npm run sync:llms
-          mkdir -p ../artifact-staging
-          find ../artifacts -name '*.node' -exec cp {} ../artifact-staging/ \;
-          ls -la ../artifact-staging
+          mkdir -p "${KEYWRAPR_ARTIFACT_STAGING_DIR}"
+          find "${KEYWRAPR_ARTIFACTS_DIR}" -name '*.node' -type f -exec cp -v {} "${KEYWRAPR_ARTIFACT_STAGING_DIR}/" \;
+          echo "Downloaded artifacts:"
+          find "${KEYWRAPR_ARTIFACTS_DIR}" -name '*.node' -type f
+          echo "Staging (flat) for napi artifacts:"
+          ls -la "${KEYWRAPR_ARTIFACT_STAGING_DIR}"
           npx napi create-npm-dirs --npm-dir npm
-          npx napi artifacts --output-dir ../artifact-staging --npm-dir npm
+          npx napi artifacts --output-dir "${KEYWRAPR_ARTIFACT_STAGING_DIR}" --npm-dir npm
+          echo "Per-platform npm dirs:"
+          find npm -name '*.node' -type f
 
       - name: Prepare prepublish manifest
         working-directory: crates/keywrapr-node
