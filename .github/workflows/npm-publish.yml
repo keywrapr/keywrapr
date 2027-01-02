@@ -75,6 +75,9 @@ jobs:
           node-version: "22"
           registry-url: "https://registry.npmjs.org"
 
+      - name: Ensure npm CLI supports staged publishing
+        run: npm install -g npm@11
+
       - uses: actions/download-artifact@v4
         with:
           path: ${{ github.workspace }}/artifacts
@@ -95,24 +98,19 @@ jobs:
           echo "Per-platform npm dirs:"
           find npm -name '*.node' -type f
 
-      - name: Prepare prepublish manifest
-        working-directory: crates/keywrapr-node
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npx napi pre-publish -p npm --no-gh-release
-
-      - name: Publish platform packages
+      - name: Stage platform packages for npm approval
         working-directory: crates/keywrapr-node
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
+          node -e "const p=require('./package.json'); const v=p.version; const o=p.optionalDependencies||{}; for (const [name, ver] of Object.entries(o)) { if (ver!==v) { console.error('optionalDependencies version mismatch:', name, ver, '!==', v); process.exit(1); } } console.log('optionalDependencies OK @', v);"
           for pkg in npm/*/; do
-            echo "Publishing ${pkg}..."
-            (cd "$pkg" && npm publish --access public --ignore-scripts)
+            echo "Staging ${pkg}..."
+            (cd "$pkg" && npm stage publish --access public)
           done
 
-      - name: Publish @keywrapr/shield
+      - name: Stage @keywrapr/shield for npm approval
         working-directory: crates/keywrapr-node
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish --access public --ignore-scripts
+        run: npm stage publish --access public --ignore-scripts

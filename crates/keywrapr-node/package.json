@@ -45,6 +45,13 @@
   "engines": {
     "node": ">=18"
   },
+  "optionalDependencies": {
+    "@keywrapr/shield-darwin-arm64": "1.2.0",
+    "@keywrapr/shield-darwin-x64": "1.2.0",
+    "@keywrapr/shield-linux-arm64-gnu": "1.2.0",
+    "@keywrapr/shield-linux-x64-gnu": "1.2.0",
+    "@keywrapr/shield-win32-x64-msvc": "1.2.0"
+  },
   "devDependencies": {
     "@napi-rs/cli": "^3.0.0"
   },
