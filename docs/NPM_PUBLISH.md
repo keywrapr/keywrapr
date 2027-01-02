@@ -62,7 +62,8 @@ Workflow **`.github/workflows/npm-publish.yml`** :
 
 - **Manuel** : Actions → *npm-publish-shield* → `workflow_dispatch` (champ `version` pour contrôle humain ; la version publiée est celle de `package.json` sur le ref checkout).
 - **Tag** : pousser `shield-v1.2.0` (ou `shield-v*`) déclenche build matrix + `npm publish`.
-- Secret : **`NPM_TOKEN`** (token Automation npm, droits publish sur `@keywrapr`).
+- Auth : **OIDC Trusted Publishing** (`id-token: write`) — pas de `NPM_TOKEN`.
+- **npmjs.com** : Trusted Publisher sur **chaque** paquet (`@keywrapr/shield` + les 5 `@keywrapr/shield-*`). Workflow filename = **`npm-publish.yml`** (pas `npm-publish-shield.yml` ; le libellé Actions *npm-publish-shield* vient du champ `name:` du YAML).
 
 Alternative locale (une seule plateforme) : sections 1–3 ci-dessus.
 
@@ -73,3 +74,4 @@ Alternative locale (une seule plateforme) : sections 1–3 ci-dessus.
 | `Cannot find module './*.node'` | `npm run build` non exécuté après install |
 | Mauvaise arch | optionalDependency manquante pour l’OS ; republier avec prebuild |
 | `EBADENGINE` lzma | Node ≥ **22.20** recommandé pour `@napi-rs/cli` |
+| `403` OIDC / permission denied après preuve Sigstore | Trusted Publisher manquant ou workflow **`npm-publish.yml`**, repo **`keywrapr/keywrapr`**, environment vide — vérifier **le paquet qui échoue** (souvent le premier de la boucle, ex. `@keywrapr/shield-darwin-arm64`) |

@@ -33,7 +33,7 @@ alwaysApply: true
 
 - Ne **pas** déclencher la publication npm sur un simple `push` sur `main` (le workflow n’écoute que `shield-v*` et manuel).
 - Avant tag `shield-vX.Y.Z` ou `vX.Y.Z` : version **strictement alignée** entre `Cargo.toml` (workspace) et `crates/keywrapr-node/package.json` (+ `optionalDependencies` @ même semver).
-- **npmjs.com** : Trusted Publisher (GitHub Actions → `keywrapr/keywrapr`, workflow `npm-publish-shield`) sur `@keywrapr/shield` **et** chaque paquet plateforme `@keywrapr/shield-*`.
+- **npmjs.com** : Trusted Publisher **par paquet** (la config sur `@keywrapr/shield` ne se propage pas aux optionnels). Champs : org/user **`keywrapr`**, repo **`keywrapr`**, workflow filename **`npm-publish.yml`** (nom du **fichier** sous `.github/workflows/`, pas le champ `name: npm-publish-shield` du YAML), **environment vide** si le job n’a pas `environment:`.
 - Publication locale exceptionnelle : `npm publish --access public --ignore-scripts` sur le métapaquet pour ne pas exécuter `prepublishOnly` (build + `napi pre-publish` interactif).
 
 ## 5. Vérifications avant `git push`
