@@ -1,23 +1,53 @@
-# Keywrapr @keywrapr/shield — agent contract (envelope v0.5+)
+# Keywrapr — agent contract (v1.0)
 
 SPDX-License-Identifier: MIT OR Apache-2.0
 
 ## Role
-Keywrapr encrypts data with envelope encryption (`pqc1.` / `pqc2.`, ML-KEM-768). It is not AES Key Wrap (RFC 3394). Seal fields at rest with `@keywrapr/shield` only; do not rename the package to `keywrapper`.
+Keywrapr encrypts data with envelope encryption (`pqc1.` / `pqc2.`, ML-KEM-768) and audits cryptographic hygiene in a repository. It is not AES Key Wrap (RFC 3394). Do not rename the tool to `keywrapper` and do not invent APIs; use only documented CLI commands and rule IDs.
 
-## API (Node)
-init(masterSecret: Buffer|string) — once per process; >= 32 bytes
-initFromEnv() — reads KEYWRAPR_MASTER_SECRET
-seal(plaintext, aad: string) -> pqc1... string
-unseal(envelope, aad: string) -> Buffer
-agentContract() -> llms.txt body
+## CLI
+keywrapr audit <path> [--format json|text|sarif] [--profile default|nist-2027|cnsa2] [--severity critical,high,medium,low,info] [--suite standard] [--sign-seed <file> --signature-out <file>]
+keywrapr fix <path> [--profile default|nist-2027|cnsa2] [--format text|patch|json] [--apply]
+keywrapr explain <RULE_ID>
+keywrapr keygen --out <seed>
+keywrapr verify --report <json> --signature <sig> --public-key <pub>
+keywrapr suites
 
-AAD must match between seal and unseal (e.g. app:id|field:oauth_refresh).
+Exit codes: 0 = no high/critical (audit) or valid signature (verify); 1 = high/critical findings, or invalid signature; 2 = tool error.
+`--suite` accepts only `standard` in this repository. `aes256gcm` and `cnsa2` exit 2 (`errors:keywrapr_suite_unavailable`).
+Audit signatures are ML-DSA-65 over `keywrapr-audit-report-v1\n` plus the exact JSON bytes. See docs/AUDIT_SIGNATURE.md. Do not invent AES-256-GCM or ML-DSA-87 in this repo.
+
+## JSON report (stable report_version 1.0 for 1.0.x)
+Fields: tool, version, reportVersion, scanned_at, root, optional profile, optional rules_evaluated[], summary{...}, findings[].
+Each finding: id, severity, title, file, line, column, message, remediation, docsUrl (optional).
+
+## Rule IDs
+Documented in docs/AUDIT_RULES.md. Never rename rule id; deprecate with alias only.
+Hygiene: CRYPTO-001..010, RAND-001, TIMING-001, SECRET-001, ENV-001, SCAN-001.
+Migration 2027 (profiles nist-2027 / cnsa2 only): KW-2027-001 .. KW-2027-007.
+Profile cnsa2 = CNSA 2.0 audit compliance, not the Enterprise envelope suite cnsa2.
+
+`keywrapr fix` is dry-run by default (no disk writes). Niveau A deterministic patches apply only with explicit `--apply`. Niveau B outputs snippets only (never auto-applied).
 
 ## Forbidden
-- Custom crypto or home-grown envelope formats
-- Logging plaintext or master secret
-- Reusing AAD across unrelated fields
+- Writing or modifying scanned repositories without user opt-in (`keywrapr fix --apply` for Niveau A only).
+- Suggesting custom crypto algorithms or ECB/CBC-without-MAC for secrets.
+- Logging contents of .env files; report presence only.
 
-## Audit CLI
-keywrapr audit <path> — see repo root llms.txt for report format.
+## MCP (keywrapr-mcp)
+Tools: list_rules, explain_rule(rule_id), audit_repo(path, format?, severity?, profile?), keywrapr_fix_plan(path, profile?) — fix plan is always dry-run (no disk writes).
+
+## Frozen HKDF labels (not the product name)
+`zynx-pqc1-v1`, `zynx-pqc2-kem-v1`, `zynx-pqc2-aead-v1`. Do not rewrite them.
+
+## Envelope pqc1. (stable 1.0)
+- Rust: keywrapr-core seal/unseal; prefix `pqc1.` — ENVELOPE_FORMAT.md.
+- Node: @keywrapr/shield shield.mjs (init/seal/unseal) — API_STABILITY.md.
+- AAD required; master secret >= 32 bytes; KEYWRAPR_MASTER_SECRET for initFromEnv.
+
+## Envelope pqc2. (1.1+, ML-KEM-768)
+- sealPqc2 / unsealPqc2 / unsealAuto on @keywrapr/shield; ENVELOPE_PQC2.md.
+- Use pqc2 for quantum-resistant key encapsulation; pqc1 unchanged.
+
+## Stability
+Public API frozen per docs/API_STABILITY.md for 1.0.x semver.

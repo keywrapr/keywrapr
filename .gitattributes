@@ -1,0 +1,3 @@
+# Fins de ligne stables pour contrats agents et paquet npm.
+llms.txt text eol=lf
+crates/keywrapr-node/llms.txt text eol=lf
